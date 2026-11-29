@@ -43,6 +43,14 @@
       color: var(--accent-emerald);
       background: rgba(16, 185, 129, 0.12);
     }
+    @media (max-width: 640px) {
+      .checkout-card { padding: 1.25rem; }
+      .step-pill { font-size: 0.72rem; padding: 0.5rem 0.25rem; }
+      .co-steps { gap: 0.35rem !important; }
+      .co-btn-row { flex-direction: column-reverse; }
+      .co-btn-row > * { width: 100%; flex: none !important; }
+      .co-btn-row .btn { white-space: normal; }
+    }
   </style>
 </head>
 <body>
@@ -89,7 +97,7 @@
       </div>
 
       <!-- Step Navigation Indicators -->
-      <div style="display: flex; gap: 0.75rem; margin-bottom: 2.25rem;">
+      <div class="co-steps" style="display: flex; gap: 0.75rem; margin-bottom: 2.25rem;">
         <div id="co-ind-1" class="step-pill active">1. Summary</div>
         <div id="co-ind-2" class="step-pill">2. E-Sign</div>
         <div id="co-ind-3" class="step-pill">3. 25% Deposit</div>
@@ -161,7 +169,7 @@
           ✓ <strong>100% Weather-Flex Guarantee:</strong> If rain threatens your party date, transfer your deposit to any reschedule date within 12 months with no penalty.
         </div>
 
-        <div style="display: flex; justify-content: space-between; gap: 1rem;">
+        <div class="co-btn-row" style="display: flex; justify-content: space-between; gap: 1rem;">
           <a href="index.html#quote-builder" class="btn btn-secondary" style="flex: 1; justify-content: center;">Edit Preferences</a>
           <button type="button" id="btn-co-step1-next" class="btn btn-primary btn-glow btn-lg" onclick="coGoToStep(2)" style="flex: 2; justify-content: center;">
             Next: Review Agreement & E-Sign &rarr;
@@ -177,7 +185,7 @@
           <strong style="color: var(--text-primary); display: block; margin-bottom: 0.5rem; font-size: 0.95rem;">Party Hard People LLC — Event Service Terms & Policies:</strong>
           <p style="margin-bottom: 0.5rem;"><strong>1. Setup & Venue Access:</strong> Your Party Hard People host will arrive 60 to 90 minutes prior to scheduled start time. Client guarantees flat surface access (grass, turf, or indoor) and standard electrical power within 75 feet.</p>
           <p style="margin-bottom: 0.5rem;"><strong>2. Child Safeguarding & Safety:</strong> Children must be supervised by a parent or guardian at all times. Our host is CPR certified and works within sight of parents and guardians.</p>
-          <p style="margin-bottom: 0.5rem;"><strong>3. Deposit & Balance Due:</strong> The 25% initial deposit is applied toward your event total and officially locks your performers and rental gear. The remaining 75% balance is due on event day prior to entertainment start time.</p>
+          <p style="margin-bottom: 0.5rem;"><strong>3. Deposit & Balance Due:</strong> The 25% deposit is <strong>non-refundable</strong>. It is applied toward your event total and locks your host and rental equipment. Any refund, partial refund, or credit toward a future date is at the sole discretion of Party Hard People LLC. The remaining 75% balance is due on event day prior to entertainment start time.</p>
           <p><strong>4. Rescheduling Policy:</strong> You may reschedule your event up to 24 hours prior to scheduled start time and apply 100% of your deposit toward any new date within 12 months.</p>
         </div>
 
@@ -201,12 +209,12 @@
 
         <div style="margin-bottom: 1.75rem;">
           <label style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; font-size: 0.88rem; color: var(--text-primary); font-weight: 600;">
-            <input type="checkbox" id="co-agreement-check" checked style="margin-top: 3px;">
-            <span>I acknowledge that I am an authorized adult, accept the Event Service Agreement & Liability Terms, and authorize the 25% deposit charge.</span>
+            <input type="checkbox" id="co-agreement-check" style="margin-top: 3px;">
+            <span>I acknowledge that I am an authorized adult, accept the Event Service Agreement & Liability Terms, understand the 25% deposit is non-refundable, and authorize the deposit charge.</span>
           </label>
         </div>
 
-        <div style="display: flex; justify-content: space-between; gap: 1rem;">
+        <div class="co-btn-row" style="display: flex; justify-content: space-between; gap: 1rem;">
           <button type="button" class="btn btn-secondary" onclick="coGoToStep(1)" style="flex: 1; justify-content: center;">&larr; Back</button>
           <button type="button" class="btn btn-primary btn-glow" onclick="coGoToStep(3)" style="flex: 2; justify-content: center;">
             Next: Pay 25% Deposit &rarr;
@@ -247,7 +255,7 @@
               <span>💳 Visa, MC, Amex, Discover</span>
             </div>
 
-            <div style="display: flex; justify-content: space-between; gap: 1rem;">
+            <div class="co-btn-row" style="display: flex; justify-content: space-between; gap: 1rem;">
               <button type="button" class="btn btn-secondary" onclick="coGoToStep(2)" style="flex: 1; justify-content: center;">&larr; Back</button>
               <button type="button" class="btn btn-primary btn-glow btn-lg" id="co-pay-btn" onclick="coProcessPayment(event)" style="flex: 2; justify-content: center;">
                 <span id="co-pay-btn-label">Pay 25% Deposit via Stripe ($134.00) &rarr;</span>

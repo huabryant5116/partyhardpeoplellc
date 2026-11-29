@@ -282,7 +282,7 @@
         </div>
 
         <!-- Job Positions Grid -->
-        <div id="jobs-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem;">
+        <div id="jobs-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 2rem;">
           <!-- Dynamically populated by JS from WorkforceManager -->
         </div>
       </div>
@@ -599,5 +599,6 @@
       renderJobs();
     });
   </script>
+  <script src="js/nav.js" defer></script>
 </body>
 </html>

@@ -545,7 +545,7 @@
 
           <!-- Dynamic Live Vibe Preview Container -->
           <div id="hero-vibe-preview" style="margin-top: 1.25rem; padding: 1.25rem 1.5rem; background: #F8FAFC; border-radius: 14px; border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;">
-            <div style="flex: 1; min-width: 280px;">
+            <div style="flex: 1; min-width: min(100%, 280px);">
               <div id="vibe-preview-title" style="font-weight: 800; font-size: 1.1rem; color: #0F172A; margin-bottom: 0.35rem; font-family: var(--font-heading);">🎈 Kids & Youth Birthday Packages (Ages 1–12)</div>
               <div id="vibe-preview-desc" style="font-size: 0.92rem; color: #475569; line-height: 1.5;">A high-energy host who sings and dances with the kids, freeze dance and party games, music on our own PA system, plus tables and chairs. Most parties $400–$800.</div>
             </div>
@@ -576,7 +576,7 @@
           </p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2rem; margin-bottom: 2rem;">
           <!-- Card 1: Kids -->
           <div class="card" style="padding: 2.25rem; display: flex; flex-direction: column; border-top: 5px solid #FF476F; box-shadow: var(--shadow-md); border-radius: var(--radius-lg);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem;">
@@ -1249,7 +1249,7 @@
                 <div class="deposit-pct-tag">Required Initial Deposit (25%)</div>
                 <div class="deposit-val" id="summary-deposit">$0.00</div>
                 <div class="deposit-note">
-                  Remaining 75% balance (<span id="summary-balance">$0.00</span>) due prior to event start.
+                  Remaining 75% balance (<span id="summary-balance">$0.00</span>) due prior to event start. The deposit is non-refundable.
                 </div>
               </div>
 
@@ -1340,7 +1340,7 @@
               <span class="faq-chevron" aria-hidden="true">▼</span>
             </div>
             <div class="faq-answer">
-              <p>We require a 25% initial deposit to confirm your reservation and lock in pricing. The remaining 75% balance is due on the day of the event prior to entertainer setup. All quotes are backed by a 7-day price guarantee.</p>
+              <p>We require a 25% non-refundable deposit to confirm your reservation and lock in pricing. Any refund, partial refund, or credit toward a future date is at the sole discretion of Party Hard People LLC. The remaining 75% balance is due on the day of the event before setup. All quotes are backed by a 7-day price guarantee.</p>
             </div>
           </div>
 
@@ -1467,5 +1467,6 @@
   </div>
 
   <script src="js/app.js?v=5.2"></script>
+  <script src="js/nav.js" defer></script>
 </body>
 </html>

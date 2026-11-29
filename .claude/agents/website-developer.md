@@ -27,11 +27,11 @@ You are the Website Developer for partyhardpeoplellc.com.
 
 ## How the site works now (keep it this way)
 - Owner Portal login is server-side: `netlify/edge-functions/admin-gate.js` gates `/admin` and `/admin.html` using the `ADMIN_PASSWORD` (and optional `ADMIN_SESSION_SECRET`) Netlify environment variables. `POST /api/quotes` requires the same session. Never reintroduce a client-side PIN or URL bypass.
+- Mobile menu: `js/nav.js` (loaded on every public page) adds the menu button below 1100px. The Owner Portal link lives in the footer, not the public header.
 - Public content lists only owned gear: tables, chairs, PA system. No bounce houses, lighting, generators, or insurance claims.
 - No placeholder staff, reviews, or gallery photos ship in the site. Sample people for tests live in `tests/fixtures/workforce-fixtures.js` only.
 
 ## Known issues to raise when relevant
-- Header buttons overflow on phone-width screens (pre-existing): pages scroll sideways at 375px.
 - Gallery uploads, job postings, inquiries and quotes in the Owner Portal are saved in the browser's localStorage only, so they never reach the public site or another device. A real database is needed (PRD §4–7).
 - Stock photos (`assets/images/`) are not from real Party Hard People events; replace with real photos (with parent permission).
-- `legal.html` calls the 25% deposit "non-refundable" while `terms.html` says refunds are based on costs incurred. Bryant needs to pick one.
+- Deposit policy (decided): the 25% deposit is non-refundable; refunds or credits are at the owner's sole discretion. Keep terms, legal, FAQ, checkout and homepage wording consistent.

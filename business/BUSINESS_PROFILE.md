@@ -40,8 +40,9 @@
 - **Service area:** Orange County home base; website also advertises Los Angeles and
   San Diego. TODO: travel fee rule (e.g. free within X miles, then $Y/mile).
 - **Insurance:** TODO — not yet in place (2026 goal). Do not claim "insured" anywhere.
-- **Booking policies:** flexible cancellation with refunds based on costs incurred;
-  weather reschedule within 12 months (details still being finalized — see PRD.md §8).
+- **Booking policies:** the 25% deposit is **non-refundable**; any refund, partial refund,
+  or credit toward a future date is at Bryant's sole discretion, case by case. Weather-unsafe
+  outdoor events can be rescheduled within 12 months with the deposit transferred.
 
 ## Goals
 - **This year:** physical, emotional, mental and financial health → so he can focus on

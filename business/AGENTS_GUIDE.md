@@ -136,9 +136,9 @@ You can also type `@` in Claude Code and pick the agent from the list.
 
 Fixed: the bookings email (bookings@partyhardpeoplellc.com), a real server-side Owner Portal login, site content that only advertises your tables, chairs and PA system, and placeholder staff, reviews and photos removed.
 
+Also fixed: phone layout (new menu button, nothing scrolls sideways) and the deposit policy (non-refundable, refunds or credits at your discretion).
+
 Still open (ask website-developer when you're ready):
-1. Header buttons don't fit on phone screens, so pages scroll sideways.
-2. Owner Portal data (inquiries, quotes, gallery uploads, job posts) only saves in your own browser. It needs a real database before it's reliable.
-3. Site photos are stock images, so swap in real party photos (with parents' permission).
-4. `legal.html` and `terms.html` disagree on whether the deposit is refundable. Decide which is right.
-5. Confirm the estimate prices: host from $400, tables $12, chairs $3, PA-only $150.
+1. Owner Portal data (inquiries, quotes, gallery uploads, job posts) only saves in your own browser. It needs a real database before it's reliable.
+2. Site photos are stock images, so swap in real party photos (with parents' permission).
+3. Confirm the estimate prices: host from $400, tables $12, chairs $3, PA-only $150.
