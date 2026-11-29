@@ -1849,3 +1849,20 @@ a[href^="tel:"] {
   .nav-links { gap: 1rem; }
   .nav-link { font-size: 0.85rem; }
 }
+
+/* Header brand: the logo image already contains the business name,
+   so the header shows the logo alone at a readable size. */
+.header .brand-logo span {
+  display: none;
+}
+.header .brand-logo .brand-logo-img {
+  height: 64px;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 1024 / 858;
+}
+@media (max-width: 1100px) {
+  .header .brand-logo .brand-logo-img {
+    height: 54px;
+  }
+}
