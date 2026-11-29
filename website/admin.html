@@ -6,17 +6,17 @@
   <title>Executive Operations Dashboard | Party Hard People LLC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=6.0">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=6.3">
   <style>
     :root {
       --admin-bg-base: #060913;
       --admin-surface: #0C1222;
       --admin-surface-card: #111A30;
       --admin-surface-elevated: #16223F;
-      --admin-border: rgba(139, 92, 246, 0.18);
-      --admin-border-hover: rgba(139, 92, 246, 0.45);
-      --admin-glow: rgba(124, 58, 237, 0.25);
+      --admin-border: rgba(242, 142, 19, 0.18);
+      --admin-border-hover: rgba(242, 142, 19, 0.45);
+      --admin-glow: rgba(242, 142, 19, 0.25);
     }
     body {
       background: var(--admin-bg-base);
@@ -44,9 +44,9 @@
     .admin-pulse-dot {
       width: 8px;
       height: 8px;
-      background: #10B981;
+      background: #3F7D20;
       border-radius: 50%;
-      box-shadow: 0 0 10px #10B981;
+      box-shadow: 0 0 10px #3F7D20;
       display: inline-block;
       animation: pulseGreen 2s infinite;
     }
@@ -84,7 +84,7 @@
     }
     .admin-tab-btn.active {
       color: #FFFFFF;
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(255, 71, 111, 0.15));
+      background: linear-gradient(135deg, rgba(242, 142, 19, 0.25), rgba(241, 200, 5, 0.15));
       border: 1px solid var(--admin-border-hover);
       box-shadow: 0 4px 16px var(--admin-glow);
     }
@@ -150,7 +150,7 @@
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
     }
     .dropzone {
-      border: 2px dashed rgba(139, 92, 246, 0.4);
+      border: 2px dashed rgba(242, 142, 19, 0.4);
       background: rgba(17, 26, 48, 0.5);
       border-radius: var(--radius-md);
       padding: 2.5rem 1.5rem;
@@ -160,9 +160,9 @@
       position: relative;
     }
     .dropzone:hover, .dropzone.dragover {
-      border-color: #8B5CF6;
-      background: rgba(124, 58, 237, 0.12);
-      box-shadow: 0 0 25px rgba(124, 58, 237, 0.25);
+      border-color: #BE3455;
+      background: rgba(242, 142, 19, 0.12);
+      box-shadow: 0 0 25px rgba(242, 142, 19, 0.25);
     }
     .dropzone-preview {
       max-height: 240px;
@@ -175,7 +175,7 @@
     }
     .executive-input {
       background: #090E1A !important;
-      border: 1px solid rgba(139, 92, 246, 0.25) !important;
+      border: 1px solid rgba(242, 142, 19, 0.25) !important;
       color: #F8FAFC !important;
       border-radius: var(--radius-sm) !important;
       padding: 0.8rem 1rem !important;
@@ -186,8 +186,8 @@
     }
     .executive-input:focus {
       outline: none;
-      border-color: #8B5CF6 !important;
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25) !important;
+      border-color: #BE3455 !important;
+      box-shadow: 0 0 0 3px rgba(242, 142, 19, 0.25) !important;
     }
     .switch-wrap {
       display: flex;
@@ -195,7 +195,7 @@
       justify-content: space-between;
       padding: 0.85rem 1.1rem;
       background: rgba(9, 14, 26, 0.7);
-      border: 1px solid rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(242, 142, 19, 0.2);
       border-radius: var(--radius-sm);
       margin-bottom: 0.85rem;
     }
@@ -227,8 +227,8 @@
       border-radius: 50%;
     }
     input:checked + .slider {
-      background-color: #8B5CF6;
-      box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+      background-color: #BE3455;
+      box-shadow: 0 0 12px rgba(242, 142, 19, 0.5);
     }
     input:checked + .slider:before {
       transform: translateX(22px);
@@ -286,8 +286,8 @@
       color: #FFFFFF;
       padding: 1rem 1.5rem;
       border-radius: var(--radius-md);
-      border: 1px solid #10B981;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(16, 185, 129, 0.2);
+      border: 1px solid #3F7D20;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(63, 125, 32, 0.2);
       display: none;
       align-items: center;
       gap: 0.75rem;
@@ -329,7 +329,7 @@
         <div style="font-size: 0.85rem; color: #94A3B8;">Inquiries awaiting custom quote</div>
       </div>
       <div class="stat-card">
-        <div class="badge" style="background: rgba(139,92,246,0.18); color: #C4B5FD;">Pipeline</div>
+        <div class="badge" style="background: rgba(242, 142, 19,0.18); color: #F4B6C4;">Pipeline</div>
         <div class="stat-val" id="stat-active-quotes">$2,840</div>
         <div style="font-size: 0.85rem; color: #94A3B8;">Active 7-day quotes issued</div>
       </div>
@@ -339,7 +339,7 @@
         <div style="font-size: 0.85rem; color: #94A3B8;">25% initial deposits paid</div>
       </div>
       <div class="stat-card">
-        <div class="badge" style="background: rgba(16,185,129,0.18); color: #6EE7B7;">Gallery Assets</div>
+        <div class="badge" style="background: rgba(63, 125, 32,0.18); color: #BBE783;">Gallery Assets</div>
         <div class="stat-val" id="stat-total-photos">3</div>
         <div style="font-size: 0.85rem; color: #94A3B8;">Live photos with verified releases</div>
       </div>
@@ -356,7 +356,7 @@
       <!-- Workforce Intelligence & Talent Acquisition Hub -->
       <button class="admin-tab-btn active" id="btn-tab-recruitment" onclick="switchAdminTab('recruitment')">
         💼 Recruitment Pipeline
-        <span class="badge" id="admin-wf-applicant-badge" style="background: rgba(139,92,246,0.3); color: #C4B5FD; font-size: 0.72rem; padding: 0.15rem 0.5rem;">4 Active</span>
+        <span class="badge" id="admin-wf-applicant-badge" style="background: rgba(242, 142, 19,0.3); color: #F4B6C4; font-size: 0.72rem; padding: 0.15rem 0.5rem;">4 Active</span>
       </button>
       <button class="admin-tab-btn" id="btn-tab-skills" onclick="switchAdminTab('skills')">🎯 Skills Assessments</button>
       <button class="admin-tab-btn" id="btn-tab-employees" onclick="switchAdminTab('employees')">👥 Employee Roster</button>
@@ -393,16 +393,16 @@
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; border-bottom: 1px solid var(--admin-border); padding-bottom: 1rem;">
             <div>
               <h3 style="font-size: 1.2rem; color: #FFFFFF; font-family: var(--font-heading);">Upload Event Photography</h3>
-              <p style="font-size: 0.82rem; color: #94A3B8;">Publish directly to <code style="color: #A78BFA;">partyhardpeoplellc.com/gallery.html</code></p>
+              <p style="font-size: 0.82rem; color: #94A3B8;">Publish directly to <code style="color: #E58BA0;">partyhardpeoplellc.com/gallery.html</code></p>
             </div>
-            <span class="badge" style="background: rgba(124,58,237,0.2); color: #C4B5FD;">Live Studio</span>
+            <span class="badge" style="background: rgba(242, 142, 19,0.2); color: #F4B6C4;">Live Studio</span>
           </div>
 
           <form id="gallery-upload-form" onsubmit="handleGallerySubmit(event)">
             
             <!-- Source Selector: Device Upload vs URL -->
             <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem;">
-              <button type="button" class="btn btn-sm" id="btn-mode-file" onclick="setMediaUploadMode('file')" style="flex: 1; background: rgba(139,92,246,0.25); border: 1px solid var(--admin-border-hover); color: #FFFFFF;">
+              <button type="button" class="btn btn-sm" id="btn-mode-file" onclick="setMediaUploadMode('file')" style="flex: 1; background: rgba(242, 142, 19,0.25); border: 1px solid var(--admin-border-hover); color: #FFFFFF;">
                 📁 Upload From Computer/Phone
               </button>
               <button type="button" class="btn btn-sm" id="btn-mode-url" onclick="setMediaUploadMode('url')" style="flex: 1; background: transparent; border: 1px solid var(--admin-border); color: #94A3B8;">
@@ -644,7 +644,7 @@
               <td style="color: var(--accent-coral); font-weight: 700;">1</td>
               <td><span class="badge">2 Available</span></td>
               <td>45 min setup / 45 min teardown</td>
-              <td><span class="badge" style="background: rgba(16,185,129,0.15); color: #34D399;">Active</span></td>
+              <td><span class="badge" style="background: rgba(63, 125, 32,0.15); color: #8CC95A;">Active</span></td>
             </tr>
             <tr>
               <td><strong>6ft Heavy-Duty Tables</strong></td>
@@ -653,7 +653,7 @@
               <td style="color: var(--accent-coral); font-weight: 700;">8</td>
               <td><span class="badge">22 Available</span></td>
               <td>30 min setup</td>
-              <td><span class="badge" style="background: rgba(16,185,129,0.15); color: #34D399;">Active</span></td>
+              <td><span class="badge" style="background: rgba(63, 125, 32,0.15); color: #8CC95A;">Active</span></td>
             </tr>
             <tr>
               <td><strong>White Resin Padded Chairs</strong></td>
@@ -662,7 +662,7 @@
               <td style="color: var(--accent-coral); font-weight: 700;">32</td>
               <td><span class="badge">88 Available</span></td>
               <td>30 min setup</td>
-              <td><span class="badge" style="background: rgba(16,185,129,0.15); color: #34D399;">Active</span></td>
+              <td><span class="badge" style="background: rgba(63, 125, 32,0.15); color: #8CC95A;">Active</span></td>
             </tr>
             <tr>
               <td><strong>Pro Sound PA & Mic Setup</strong></td>
@@ -671,7 +671,7 @@
               <td style="color: var(--accent-coral); font-weight: 700;">1</td>
               <td><span class="badge">3 Available</span></td>
               <td>45 min setup</td>
-              <td><span class="badge" style="background: rgba(16,185,129,0.15); color: #34D399;">Active</span></td>
+              <td><span class="badge" style="background: rgba(63, 125, 32,0.15); color: #8CC95A;">Active</span></td>
             </tr>
             <tr>
               <td><strong>Quiet Inverter Generator</strong></td>
@@ -680,7 +680,7 @@
               <td style="color: var(--accent-coral); font-weight: 700;">0</td>
               <td><span class="badge">3 Available</span></td>
               <td>15 min check</td>
-              <td><span class="badge" style="background: rgba(16,185,129,0.15); color: #34D399;">Active</span></td>
+              <td><span class="badge" style="background: rgba(63, 125, 32,0.15); color: #8CC95A;">Active</span></td>
             </tr>
           </tbody>
         </table>
@@ -900,7 +900,7 @@
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
         <div class="stat-card">
-          <div class="badge" style="background: rgba(139,92,246,0.2); color: #C4B5FD;">Recruitment Pipeline</div>
+          <div class="badge" style="background: rgba(242, 142, 19,0.2); color: #F4B6C4;">Recruitment Pipeline</div>
           <div class="stat-val" id="wf-stat-candidates-total">4</div>
           <div style="font-size: 0.85rem; color: #94A3B8;">Active applicants across SoCal</div>
         </div>
@@ -910,8 +910,8 @@
           <div style="font-size: 0.85rem; color: #94A3B8;">W-2 verified entertainers & techs</div>
         </div>
         <div class="stat-card">
-          <div class="badge" style="background: rgba(16,185,129,0.2); color: #6EE7B7;">Youth Safeguarding</div>
-          <div class="stat-val" style="color: #34D399;">100%</div>
+          <div class="badge" style="background: rgba(63, 125, 32,0.2); color: #BBE783;">Youth Safeguarding</div>
+          <div class="stat-val" style="color: #8CC95A;">100%</div>
           <div style="font-size: 0.85rem; color: #94A3B8;">CA AB 506 Live Scan verified rate</div>
         </div>
         <div class="stat-card">
@@ -927,7 +927,7 @@
           <h3 style="color: #FFFFFF; font-size: 1.2rem; font-family: var(--font-heading);">
             🛡️ Security, Privacy & Compliance Audit Trail
           </h3>
-          <span class="badge" style="background: rgba(16,185,129,0.15); color: #6EE7B7;">Immutable Event Log</span>
+          <span class="badge" style="background: rgba(63, 125, 32,0.15); color: #BBE783;">Immutable Event Log</span>
         </div>
         <p style="font-size: 0.85rem; color: #94A3B8; margin-bottom: 1.25rem;">
           Real-time audit records of applicant status changes, PII reveals, interview dispatches, and AB 506 certifications.
@@ -974,7 +974,7 @@
 
       <div class="form-group" style="margin-bottom: 1.5rem;">
         <label class="form-label" style="color: #CBD5E1;">Required 25% Deposit</label>
-        <input type="text" class="executive-input" id="qmodal-deposit" readonly style="font-weight: 700; color: #A78BFA;">
+        <input type="text" class="executive-input" id="qmodal-deposit" readonly style="font-weight: 700; color: #E58BA0;">
       </div>
 
       <div style="display: flex; gap: 1rem; justify-content: flex-end;">
@@ -989,7 +989,7 @@
     <div style="background: var(--admin-surface); border: 1px solid var(--admin-border-hover); border-radius: var(--radius-lg); max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2.25rem; box-shadow: 0 20px 50px rgba(0,0,0,0.6);">
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; border-bottom: 1px solid var(--admin-border); padding-bottom: 1rem;">
         <div>
-          <span class="badge" id="cmodal-stage-badge" style="background: rgba(139,92,246,0.2); color: #C4B5FD;">Stage 2: Awaiting Human Review</span>
+          <span class="badge" id="cmodal-stage-badge" style="background: rgba(242, 142, 19,0.2); color: #F4B6C4;">Stage 2: Awaiting Human Review</span>
           <h3 style="margin-top: 0.35rem; color: #FFFFFF; font-size: 1.5rem;" id="cmodal-name">Candidate Name</h3>
           <div style="font-size: 0.85rem; color: #94A3B8;" id="cmodal-role-region">Role · County</div>
         </div>
@@ -1000,7 +1000,7 @@
       <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--admin-border); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.88rem;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap; gap: 0.5rem;">
           <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
-            <div><strong>Email:</strong> <span id="cmodal-email" style="color: #A78BFA; font-family: monospace;"></span></div>
+            <div><strong>Email:</strong> <span id="cmodal-email" style="color: #E58BA0; font-family: monospace;"></span></div>
             <div><strong>Phone:</strong> <span id="cmodal-phone" style="color: #F8FAFC; font-family: monospace;"></span></div>
           </div>
           <button type="button" id="btn-toggle-pii" class="btn btn-sm" onclick="toggleCandidatePii()" style="background: rgba(255,255,255,0.08); font-size: 0.75rem; padding: 0.25rem 0.6rem; color: #CBD5E1;">
@@ -1010,7 +1010,7 @@
         <div id="cmodal-portfolio-wrap" style="padding-top: 0.4rem; border-top: 1px solid rgba(255,255,255,0.05); margin-bottom: 0.4rem;">
           <strong>Reel / Showcase:</strong> <a id="cmodal-portfolio" href="#" target="_blank" style="color: var(--accent-coral); text-decoration: underline;">View Reel ↗</a>
         </div>
-        <div id="cmodal-interview-badge-wrap" style="display: none; background: rgba(2,132,199,0.12); border: 1px solid rgba(56,189,248,0.3); border-radius: 6px; padding: 0.5rem 0.75rem; font-size: 0.82rem; color: #BAE6FD;">
+        <div id="cmodal-interview-badge-wrap" style="display: none; background: rgba(10, 107, 116,0.12); border: 1px solid rgba(56,189,248,0.3); border-radius: 6px; padding: 0.5rem 0.75rem; font-size: 0.82rem; color: #BAE6FD;">
           📅 <strong id="cmodal-interview-badge-text">Interview Scheduled</strong>
         </div>
       </div>
@@ -1022,16 +1022,16 @@
       </div>
 
       <!-- AI Factual Assistant Summary Box -->
-      <div id="cmodal-ai-box" style="display: none; background: rgba(124,58,237,0.1); border: 1px solid rgba(139,92,246,0.3); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.5rem;">
-        <div style="display: flex; align-items: center; gap: 0.4rem; color: #C4B5FD; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.45rem;">
+      <div id="cmodal-ai-box" style="display: none; background: rgba(242, 142, 19,0.1); border: 1px solid rgba(242, 142, 19,0.3); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.5rem;">
+        <div style="display: flex; align-items: center; gap: 0.4rem; color: #F4B6C4; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.45rem;">
           🤖 AI Recruitment Assistant Summary (Human-in-the-Loop):
         </div>
         <div id="cmodal-ai-text" style="font-size: 0.85rem; color: #E2E8F0; line-height: 1.5;"></div>
       </div>
 
       <!-- Standardized Behavioral Interview Questions Guide -->
-      <div id="cmodal-questions-box" style="display: none; background: rgba(2,132,199,0.08); border: 1px solid rgba(56,189,248,0.25); border-radius: var(--radius-sm); padding: 1.1rem; margin-bottom: 1.5rem;">
-        <div style="display: flex; align-items: center; justify-content: space-between; color: #7DD3FC; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.75rem;">
+      <div id="cmodal-questions-box" style="display: none; background: rgba(10, 107, 116,0.08); border: 1px solid rgba(56,189,248,0.25); border-radius: var(--radius-sm); padding: 1.1rem; margin-bottom: 1.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; color: #A9E4EA; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.75rem;">
           <span>📋 Standardized Behavioral Interview Guide</span>
           <span style="font-size: 0.72rem; color: #94A3B8; background: rgba(255,255,255,0.06); padding: 0.2rem 0.5rem; border-radius: 4px;">California Compliance</span>
         </div>
@@ -1064,10 +1064,10 @@
       <!-- Action Buttons -->
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <button type="button" class="btn btn-sm" onclick="deleteCurrentCandidateModal()" style="background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.4); color: #FF476F;" title="Delete this application">
+          <button type="button" class="btn btn-sm" onclick="deleteCurrentCandidateModal()" style="background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.4); color: #B45309;" title="Delete this application">
             🗑️ Delete Candidate
           </button>
-          <button type="button" class="btn btn-sm" onclick="triggerAISummary()" style="background: rgba(139,92,246,0.25); color: #C4B5FD; border: 1px solid var(--admin-border-hover);">
+          <button type="button" class="btn btn-sm" onclick="triggerAISummary()" style="background: rgba(242, 142, 19,0.25); color: #F4B6C4; border: 1px solid var(--admin-border-hover);">
             🤖 AI Summary
           </button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="openScheduleInterviewModal()">
@@ -1159,7 +1159,7 @@
 
         <div class="form-group" style="margin-bottom: 1rem;">
           <label class="form-label" style="color: #CBD5E1;">Proficiency Score (1–5) <span style="color: var(--accent-coral);">*</span></label>
-          <select class="executive-input" id="eval-score-select" required onchange="updateRubricCriteriaDisplay()" style="font-weight: 700; color: #A78BFA;">
+          <select class="executive-input" id="eval-score-select" required onchange="updateRubricCriteriaDisplay()" style="font-weight: 700; color: #E58BA0;">
             <option value="1">1 — Beginning / Requires Close Supervision</option>
             <option value="2">2 — Developing / Fundamental Understanding</option>
             <option value="3" selected>3 — Competent / Meets Party Hard People Standard</option>
@@ -1169,8 +1169,8 @@
         </div>
 
         <!-- Live Rubric Definition Box -->
-        <div style="background: rgba(124,58,237,0.1); border-left: 3px solid #7C3AED; padding: 0.85rem 1rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 1.25rem; font-size: 0.85rem;">
-          <div style="color: #C4B5FD; font-weight: 700; margin-bottom: 0.25rem;">Rubric Benchmark Standard:</div>
+        <div style="background: rgba(242, 142, 19,0.1); border-left: 3px solid #BE3455; padding: 0.85rem 1rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 1.25rem; font-size: 0.85rem;">
+          <div style="color: #F4B6C4; font-weight: 700; margin-bottom: 0.25rem;">Rubric Benchmark Standard:</div>
           <div id="eval-rubric-benchmark" style="color: #F8FAFC; line-height: 1.4;"></div>
         </div>
 
@@ -1191,7 +1191,7 @@
   <div id="new-position-modal" style="display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 1.5rem; overflow-y: auto;">
     <div style="background: var(--admin-surface); border: 1px solid var(--admin-border-hover); border-radius: var(--radius-lg); max-width: 580px; width: 100%; padding: 2rem; box-shadow: 0 20px 50px rgba(0,0,0,0.6);">
       <h3 style="color: #FFFFFF; font-size: 1.4rem; margin-bottom: 0.5rem;">Publish New Job Opening</h3>
-      <p style="font-size: 0.85rem; color: #94A3B8; margin-bottom: 1.25rem;">Immediately published to <code style="color: #A78BFA;">partyhardpeoplellc.com/careers.html</code>.</p>
+      <p style="font-size: 0.85rem; color: #94A3B8; margin-bottom: 1.25rem;">Immediately published to <code style="color: #E58BA0;">partyhardpeoplellc.com/careers.html</code>.</p>
 
       <form id="new-position-form" onsubmit="handleNewPositionSubmit(event)">
         <div class="form-group" style="margin-bottom: 1rem;">
@@ -1306,9 +1306,9 @@
           </div>
         </div>
 
-        <div class="form-group" style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25); border-radius: var(--radius-sm); padding: 0.85rem; margin-bottom: 1.5rem;">
+        <div class="form-group" style="background: rgba(63, 125, 32,0.08); border: 1px solid rgba(63, 125, 32,0.25); border-radius: var(--radius-sm); padding: 0.85rem; margin-bottom: 1.5rem;">
           <label style="display: flex; align-items: center; gap: 0.5rem; color: #CBD5E1; font-size: 0.85rem; cursor: pointer;">
-            <input type="checkbox" id="emp-ab506" checked style="accent-color: #10B981; width: 16px; height: 16px;">
+            <input type="checkbox" id="emp-ab506" checked style="accent-color: #3F7D20; width: 16px; height: 16px;">
             <span><strong>California AB 506 Live Scan Verified:</strong> Completed fingerprint background check and mandated youth reporter training.</span>
           </label>
         </div>
@@ -1330,7 +1330,7 @@
         <div>
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.35rem;">
             <span class="badge badge-coral" style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Owner Pricing Desk</span>
-            <span id="qmodal-ref" style="font-family: monospace; font-size: 1rem; color: #A78BFA; font-weight: 700;">PHP-2026-1048</span>
+            <span id="qmodal-ref" style="font-family: monospace; font-size: 1rem; color: #E58BA0; font-weight: 700;">PHP-2026-1048</span>
           </div>
           <h2 id="qmodal-title" style="color: #FFFFFF; font-size: 1.5rem; font-family: var(--font-heading); margin: 0;">Quote Review: Sarah Jenkins</h2>
         </div>
@@ -1340,7 +1340,7 @@
       <!-- Quote State 1: Pricing Form -->
       <div id="qmodal-body-form">
         <!-- Event & Customer Dossier -->
-        <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: var(--radius-sm); padding: 1.25rem; margin-bottom: 1.5rem;">
+        <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(242, 142, 19, 0.2); border-radius: var(--radius-sm); padding: 1.25rem; margin-bottom: 1.5rem;">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; font-size: 0.88rem;">
             <div>
               <div style="color: #94A3B8; font-size: 0.75rem; text-transform: uppercase;">Event Date & Time</div>
@@ -1356,7 +1356,7 @@
             </div>
             <div>
               <div style="color: #94A3B8; font-size: 0.75rem; text-transform: uppercase;">Theme / Special Notes</div>
-              <strong id="qmodal-info-theme" style="color: #A78BFA;">Pastel Rainbow / Music Dance Games</strong>
+              <strong id="qmodal-info-theme" style="color: #E58BA0;">Pastel Rainbow / Music Dance Games</strong>
             </div>
           </div>
         </div>
@@ -1425,7 +1425,7 @@
         </div>
 
         <!-- Section 4: Live Financial Summary & Policy Enforcements -->
-        <div style="background: rgba(124, 58, 237, 0.1); border: 1px solid rgba(139, 92, 246, 0.35); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
+        <div style="background: rgba(242, 142, 19, 0.1); border: 1px solid rgba(242, 142, 19, 0.35); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
           <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; text-align: center;">
             <div style="border-right: 1px solid rgba(255,255,255,0.1); padding-right: 0.5rem;">
               <div style="font-size: 0.75rem; color: #94A3B8; text-transform: uppercase;">Services Subtotal</div>
@@ -1433,11 +1433,11 @@
             </div>
             <div style="border-right: 1px solid rgba(255,255,255,0.1); padding-right: 0.5rem;">
               <div style="font-size: 0.75rem; color: #94A3B8; text-transform: uppercase;">Total Approved Quote</div>
-              <input type="text" id="qmodal-total" readonly style="background: transparent; border: none; color: #38BDF8; font-size: 1.35rem; font-weight: 800; width: 100%; text-align: center;" value="$0.00">
+              <input type="text" id="qmodal-total" readonly style="background: transparent; border: none; color: #7CD3DD; font-size: 1.35rem; font-weight: 800; width: 100%; text-align: center;" value="$0.00">
             </div>
             <div style="border-right: 1px solid rgba(255,255,255,0.1); padding-right: 0.5rem;">
-              <div style="font-size: 0.75rem; color: #A78BFA; text-transform: uppercase; font-weight: 700;">25% Deposit (To Book)</div>
-              <input type="text" id="qmodal-deposit" readonly style="background: transparent; border: none; color: #A78BFA; font-size: 1.35rem; font-weight: 800; width: 100%; text-align: center;" value="$0.00">
+              <div style="font-size: 0.75rem; color: #E58BA0; text-transform: uppercase; font-weight: 700;">25% Deposit (To Book)</div>
+              <input type="text" id="qmodal-deposit" readonly style="background: transparent; border: none; color: #E58BA0; font-size: 1.35rem; font-weight: 800; width: 100%; text-align: center;" value="$0.00">
             </div>
             <div>
               <div style="font-size: 0.75rem; color: #94A3B8; text-transform: uppercase;">75% Balance (Due 48h Prior)</div>
@@ -1470,12 +1470,12 @@
         </p>
 
         <!-- Direct Link Box -->
-        <div style="background: #090E1A; border: 1px solid rgba(139, 92, 246, 0.4); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.5rem; text-align: left;">
+        <div style="background: #090E1A; border: 1px solid rgba(242, 142, 19, 0.4); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.5rem; text-align: left;">
           <div style="font-size: 0.75rem; color: #94A3B8; text-transform: uppercase; margin-bottom: 0.35rem;">
             Customer Quote & Deposit Checkout Link
           </div>
           <div style="display: flex; gap: 0.5rem;">
-            <input type="text" id="qmodal-quote-link" readonly class="executive-input" style="font-family: monospace; font-size: 0.95rem; color: #38BDF8;" value="">
+            <input type="text" id="qmodal-quote-link" readonly class="executive-input" style="font-family: monospace; font-size: 0.95rem; color: #7CD3DD;" value="">
             <button type="button" class="btn btn-secondary btn-sm" onclick="copyQuoteLink()" style="white-space: nowrap;">📋 Copy Link</button>
             <a id="qmodal-preview-btn" href="#" target="_blank" class="btn btn-primary btn-sm" style="white-space: nowrap;">Open Preview ↗</a>
           </div>
@@ -1507,8 +1507,8 @@
   </div>
 
   <!-- Script Libraries -->
-  <script src="js/gallery-manager.js?v=6.0"></script>
-  <script src="js/workforce-manager.js?v=6.0"></script>
+  <script src="js/gallery-manager.js?v=6.3"></script>
+  <script src="js/workforce-manager.js?v=6.3"></script>
   <script>
     let activeSubtotalCents = 0;
     let currentSelectedImageDataUrl = '';
@@ -1561,7 +1561,7 @@
       const urlWrap = document.getElementById('upload-mode-url-wrap');
 
       if (mode === 'file') {
-        fileBtn.style.background = 'rgba(139,92,246,0.25)';
+        fileBtn.style.background = 'rgba(242, 142, 19,0.25)';
         fileBtn.style.borderColor = 'var(--admin-border-hover)';
         fileBtn.style.color = '#FFFFFF';
         urlBtn.style.background = 'transparent';
@@ -1570,7 +1570,7 @@
         fileWrap.style.display = 'block';
         urlWrap.style.display = 'none';
       } else {
-        urlBtn.style.background = 'rgba(139,92,246,0.25)';
+        urlBtn.style.background = 'rgba(242, 142, 19,0.25)';
         urlBtn.style.borderColor = 'var(--admin-border-hover)';
         urlBtn.style.color = '#FFFFFF';
         fileBtn.style.background = 'transparent';
@@ -1759,7 +1759,7 @@
                 <button class="btn btn-secondary btn-sm" onclick="toggleFeaturedItem('${item.id}')" style="flex: 1; padding: 0.35rem 0.5rem; font-size: 0.78rem;" title="Toggle Featured Spotlight">
                   ${item.featured ? 'Unfeature' : '⭐ Spotlight'}
                 </button>
-                <button class="btn btn-sm" onclick="deleteGalleryPhoto('${item.id}')" style="background: rgba(255,71,111,0.18); border: 1px solid rgba(255,71,111,0.4); color: #FF476F; padding: 0.35rem 0.65rem; font-size: 0.78rem;" title="Remove from live website">
+                <button class="btn btn-sm" onclick="deleteGalleryPhoto('${item.id}')" style="background: rgba(241, 200, 5,0.18); border: 1px solid rgba(241, 200, 5,0.4); color: #B45309; padding: 0.35rem 0.65rem; font-size: 0.78rem;" title="Remove from live website">
                   🗑️
                 </button>
               ` : `
@@ -1981,7 +1981,7 @@
         <td style="padding: 0.5rem 0.75rem;">
           <input type="number" step="5" min="0" class="executive-input qitem-rate" value="${unitRate}" oninput="recalcModalQuote()" style="font-size: 0.88rem; padding: 0.4rem 0.5rem !important;">
         </td>
-        <td style="padding: 0.5rem 0.75rem; font-weight: 700; color: #38BDF8;">
+        <td style="padding: 0.5rem 0.75rem; font-weight: 700; color: #7CD3DD;">
           <span class="qitem-subtotal">$${subtotal}</span>
         </td>
         <td style="padding: 0.5rem 0.25rem; text-align: center;">
@@ -2217,7 +2217,7 @@
         let actionBtn = `<button class="btn btn-primary btn-sm" onclick="openQuoteModal('${ref}', '${name.replace(/'/g, "\\'")}', ${subtotalCents})">Review & Quote</button>`;
 
         if (inq.status === 'confirmed' || (quote && quote.status === 'CONFIRMED')) {
-          statusBadge = '<span class="badge" style="background: rgba(16,185,129,0.2); color: #34D399; font-weight: 700;">✅ Confirmed (Paid)</span>';
+          statusBadge = '<span class="badge" style="background: rgba(63, 125, 32,0.2); color: #8CC95A; font-weight: 700;">✅ Confirmed (Paid)</span>';
           actionBtn = `<a href="checkout.html?ref=${ref}" target="_blank" class="btn btn-secondary btn-sm">View Booking ↗</a>`;
         } else if (quote) {
           const now = new Date().getTime();
@@ -2241,11 +2241,11 @@
             <td>${date}<br><span style="font-size: 0.8rem; color: #94A3B8;">${addr}</span></td>
             <td>${type} (${kids} kids)</td>
             <td><strong>${quote ? quote.totalFormatted : subtotal}</strong></td>
-            <td style="color: #A78BFA; font-weight: 700;">${quote ? quote.depositFormatted : deposit}</td>
+            <td style="color: #E58BA0; font-weight: 700;">${quote ? quote.depositFormatted : deposit}</td>
             <td>
               <div style="display: flex; gap: 0.35rem; align-items: center;">
                 ${actionBtn}
-                <button class="btn btn-sm" onclick="deleteInquiry('${ref}')" style="background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.35); color: #FF476F; padding: 0.35rem 0.55rem; font-size: 0.78rem;" title="Delete this inquiry">🗑️</button>
+                <button class="btn btn-sm" onclick="deleteInquiry('${ref}')" style="background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.35); color: #B45309; padding: 0.35rem 0.55rem; font-size: 0.78rem;" title="Delete this inquiry">🗑️</button>
               </div>
             </td>
           </tr>
@@ -2343,8 +2343,8 @@
             <td>
               <strong style="color: #FFFFFF;">${app.fullName}</strong><br>
               <span style="font-size: 0.8rem; color: #94A3B8; font-family: monospace;">${maskedEmail} · ${maskedPhone}</span>
-              ${app.portfolioUrl ? `<br><a href="${app.portfolioUrl}" target="_blank" style="font-size: 0.78rem; color: #A78BFA; text-decoration: underline;">View Reel / Audition ↗</a>` : ''}
-              ${app.interview && app.interview.status === 'Scheduled' ? `<br><span style="font-size: 0.75rem; color: #38BDF8;">📅 Audition: ${app.interview.date} (${app.interview.time})</span>` : ''}
+              ${app.portfolioUrl ? `<br><a href="${app.portfolioUrl}" target="_blank" style="font-size: 0.78rem; color: #E58BA0; text-decoration: underline;">View Reel / Audition ↗</a>` : ''}
+              ${app.interview && app.interview.status === 'Scheduled' ? `<br><span style="font-size: 0.75rem; color: #7CD3DD;">📅 Audition: ${app.interview.date} (${app.interview.time})</span>` : ''}
             </td>
             <td>
               <span style="color: #CBD5E1; font-weight: 500;">${posTitle}</span><br>
@@ -2357,7 +2357,7 @@
               </span>
             </td>
             <td>
-              <span style="font-size: 0.85rem; color: ${assessCount > 0 ? '#34D399' : '#94A3B8'}; font-weight: 600;">
+              <span style="font-size: 0.85rem; color: ${assessCount > 0 ? '#8CC95A' : '#94A3B8'}; font-weight: 600;">
                 ${assessCount > 0 ? `⭐ ${avgScore} (${assessCount})` : 'Pending Score'}
               </span>
             </td>
@@ -2606,8 +2606,8 @@ Los Angeles • Orange County • San Diego`;
       const listContainer = document.getElementById('cmodal-questions-list');
 
       listContainer.innerHTML = questions.map((q, idx) => `
-        <div style="background: rgba(0,0,0,0.25); border-left: 3px solid #38BDF8; padding: 0.75rem 0.9rem; border-radius: 0 6px 6px 0;">
-          <div style="font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: #7DD3FC; margin-bottom: 0.25rem;">
+        <div style="background: rgba(0,0,0,0.25); border-left: 3px solid #7CD3DD; padding: 0.75rem 0.9rem; border-radius: 0 6px 6px 0;">
+          <div style="font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: #A9E4EA; margin-bottom: 0.25rem;">
             Question ${idx + 1}: ${q.topic}
           </div>
           <div style="color: #F8FAFC; font-size: 0.88rem; margin-bottom: 0.35rem; line-height: 1.4;">
@@ -2678,7 +2678,7 @@ Los Angeles • Orange County • San Diego`;
           <li style="margin-bottom: 0.35rem;"><strong>Regional Fit:</strong> Based in ${app.county}; ideal for active weekend coverage in primary territory.</li>
           <li><strong>Skills Readiness:</strong> ${assessCount > 0 ? `${assessCount} documented rubric assessment(s) on file.` : 'Pending formal 1–5 competency rubric scoring.'}</li>
         </ul>
-        <div style="background: rgba(0,0,0,0.25); border-left: 2px solid #A78BFA; padding: 0.5rem 0.75rem; font-size: 0.78rem; color: #94A3B8;">
+        <div style="background: rgba(0,0,0,0.25); border-left: 2px solid #E58BA0; padding: 0.5rem 0.75rem; font-size: 0.78rem; color: #94A3B8;">
           ⚖️ <strong>Legal & Ethical Compliance:</strong> This AI recruitment assistant generates factual summaries exclusively. Hiring, stage progression, and scheduling are strictly executed by human leadership.
         </div>
       `;
@@ -2792,8 +2792,8 @@ Los Angeles • Orange County • San Diego`;
         return `
           <div style="background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: var(--radius-md); padding: 1.5rem; display: flex; flex-direction: column;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
-              <span class="badge" style="background: rgba(139,92,246,0.15); color: #C4B5FD; font-size: 0.75rem;">${comp.category}</span>
-              <span style="font-weight: 700; color: #34D399; font-size: 0.88rem;">Avg: ${avgScore} / 5.0</span>
+              <span class="badge" style="background: rgba(242, 142, 19,0.15); color: #F4B6C4; font-size: 0.75rem;">${comp.category}</span>
+              <span style="font-weight: 700; color: #8CC95A; font-size: 0.88rem;">Avg: ${avgScore} / 5.0</span>
             </div>
             <h3 style="color: #FFFFFF; font-size: 1.15rem; margin-bottom: 0.5rem; font-family: var(--font-heading);">${comp.name}</h3>
             <p style="font-size: 0.85rem; color: #94A3B8; margin-bottom: 1rem; line-height: 1.4;">${comp.description}</p>
@@ -2825,7 +2825,7 @@ Los Angeles • Orange County • San Diego`;
       tbody.innerHTML = employees.map(emp => {
         const isCertified = emp.ab506Certified;
         const certBadge = isCertified
-          ? `<span class="badge" style="background: rgba(16,185,129,0.2); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4);">✓ Live Scan Verified</span>`
+          ? `<span class="badge" style="background: rgba(63, 125, 32,0.2); color: #BBE783; border: 1px solid rgba(63, 125, 32,0.4);">✓ Live Scan Verified</span>`
           : `<span class="badge" style="background: rgba(239,68,68,0.2); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4);">⚠ Clearance Pending</span>`;
 
         return `
@@ -2849,7 +2849,7 @@ Los Angeles • Orange County • San Diego`;
               ${certBadge}<br>
               <span style="font-size: 0.75rem; color: #94A3B8;">Exp: ${emp.ab506Expiry || 'Annual Review'}</span>
             </td>
-            <td style="color: #34D399; font-weight: 700;">$${emp.hourlyRate ? emp.hourlyRate.toFixed(2) : '35.00'}/hr</td>
+            <td style="color: #8CC95A; font-weight: 700;">$${emp.hourlyRate ? emp.hourlyRate.toFixed(2) : '35.00'}/hr</td>
             <td>
               <button class="btn btn-secondary btn-sm" onclick="toggleEmployeeSafeguarding('${emp.id}')" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;">
                 ${isCertified ? 'Revoke Cert' : 'Verify Live Scan'}
@@ -2949,7 +2949,7 @@ Los Angeles • Orange County • San Diego`;
           crewDisplayHtml = matchedCrew.map(c => `
             <div style="font-size: 0.82rem; margin-bottom: 0.25rem;">
               <strong style="color: #FFFFFF;">${c.fullName}</strong> (${c.role})
-              <span class="badge" style="background: rgba(16,185,129,0.2); color: #6EE7B7; font-size: 0.7rem; margin-left: 0.25rem;">
+              <span class="badge" style="background: rgba(63, 125, 32,0.2); color: #BBE783; font-size: 0.7rem; margin-left: 0.25rem;">
                 ✓ AB 506 Cleared
               </span>
             </div>
@@ -3053,10 +3053,10 @@ Los Angeles • Orange County • San Diego`;
       tbody.innerHTML = logs.map(l => {
         const dateStr = new Date(l.timestamp).toLocaleString();
         let badgeColor = '#94A3B8';
-        if (l.action.includes('HIRE') || l.action.includes('SAFEGUARDING')) badgeColor = '#34D399';
-        else if (l.action.includes('INTERVIEW')) badgeColor = '#38BDF8';
-        else if (l.action.includes('PII')) badgeColor = '#F59E0B';
-        else if (l.action.includes('ASSESSMENT')) badgeColor = '#A78BFA';
+        if (l.action.includes('HIRE') || l.action.includes('SAFEGUARDING')) badgeColor = '#8CC95A';
+        else if (l.action.includes('INTERVIEW')) badgeColor = '#7CD3DD';
+        else if (l.action.includes('PII')) badgeColor = '#F28E13';
+        else if (l.action.includes('ASSESSMENT')) badgeColor = '#E58BA0';
 
         return `
           <tr>
