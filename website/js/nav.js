@@ -63,6 +63,55 @@
       if (window.innerWidth > 1100 && header.classList.contains('nav-open')) setOpen(false);
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  // Scroll-reveal: sections and cards fade and rise into view as you scroll.
+  function initReveal() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var selectors = [
+      'main .section-title-wrap',
+      'main .grid-2 > *',
+      'main .grid-3 > *',
+      'main .trust-pillar-item',
+      'main .faq-item',
+      'main .hero-quick-selector',
+      'main .community-quote-container > *',
+      'main .card',
+      'footer .footer-col'
+    ];
+    var items = [];
+    document.querySelectorAll(selectors.join(',')).forEach(function (el) {
+      // Leave interactive widgets alone (party builder, modals, hero, gallery grid).
+      if (el.closest('#party-builder, .hero-section, [role="dialog"], .job-modal, .lightbox, #public-gallery-grid, .reveal')) return;
+      if (items.indexOf(el) !== -1) return;
+      items.push(el);
+    });
+    items.forEach(function (el) {
+      el.classList.add('reveal');
+      // Stagger siblings so cards in a row cascade in.
+      var siblings = Array.prototype.filter.call(el.parentElement.children, function (c) { return items.indexOf(c) !== -1; });
+      var i = siblings.indexOf(el);
+      if (i > 0) el.style.setProperty('--reveal-delay', Math.min(i, 5) * 0.09 + 's');
+    });
+    document.documentElement.classList.add('js-reveal');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+    // Safety net: reveal anything left once the visitor reaches the bottom of the page.
+    window.addEventListener('scroll', function onScroll() {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        window.removeEventListener('scroll', onScroll);
+      }
+    }, { passive: true });
+  }
+
+  function start() { init(); initReveal(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
