@@ -101,16 +101,16 @@ function handlePartyExperienceDropdown(eventType) {
     badgeLabel.textContent = exp.label;
     if (exp.vibe === 'adult') {
       badgeLabel.className = 'badge';
-      badgeLabel.style.background = '#EDE9FE';
-      badgeLabel.style.color = '#7C3AED';
+      badgeLabel.style.background = '#FCE4EA';
+      badgeLabel.style.color = '#BE3455';
     } else if (exp.vibe === 'corporate') {
       badgeLabel.className = 'badge';
-      badgeLabel.style.background = '#E0F2FE';
-      badgeLabel.style.color = '#0284C7';
+      badgeLabel.style.background = '#DDF4F6';
+      badgeLabel.style.color = '#0A6B74';
     } else if (exp.vibe === 'community') {
       badgeLabel.className = 'badge';
-      badgeLabel.style.background = '#D1FAE5';
-      badgeLabel.style.color = '#10B981';
+      badgeLabel.style.background = '#EAF7DA';
+      badgeLabel.style.color = '#3F7D20';
     } else {
       badgeLabel.className = 'badge badge-coral';
       badgeLabel.style.background = '';
@@ -152,7 +152,7 @@ const HERO_VIBE_PREVIEWS = {
     desc: 'A high-energy host who sings and dances with the kids, freeze dance and party games, music on our own PA system, plus tables and chairs. Most parties $400–$800.',
     quoteType: 'birthday',
     quoteBtnText: 'Build Kids Quote →',
-    quoteColor: '#FF476F',
+    quoteColor: '#B45309',
     pageUrl: 'experience-kids.html'
   },
   adult: {
@@ -160,7 +160,7 @@ const HERO_VIBE_PREVIEWS = {
     desc: 'Milestone birthdays and backyard nights with a live singing host, sing-along karaoke on our PA mics, and tables and chairs. We keep the volume neighbor-friendly.',
     quoteType: 'milestone',
     quoteBtnText: 'Build Adult Social Quote →',
-    quoteColor: '#7C3AED',
+    quoteColor: '#BE3455',
     pageUrl: 'experience-adults.html'
   },
   corporate: {
@@ -168,7 +168,7 @@ const HERO_VIBE_PREVIEWS = {
     desc: 'Family days, employee appreciation, and holiday parties: a live host and MC, kids\' games, PA sound for announcements, plus tables and chairs. W-9 available on request.',
     quoteType: 'corporate-picnic',
     quoteBtnText: 'Build Corporate Quote →',
-    quoteColor: '#0284C7',
+    quoteColor: '#0A6B74',
     pageUrl: 'experience-corporate.html'
   },
   community: {
@@ -176,7 +176,7 @@ const HERO_VIBE_PREVIEWS = {
     desc: 'School PTA carnivals, church family days, and neighborhood HOA block parties: a live games host, PA sound, tables and chairs, and volunteer-friendly coordination.',
     quoteType: 'community',
     quoteBtnText: 'Build Festival Quote →',
-    quoteColor: '#059669',
+    quoteColor: '#3F7D20',
     pageUrl: 'experience-community.html'
   }
 };
@@ -188,7 +188,7 @@ function switchLandingHeroVibe(vibeKey) {
     if (tab) {
       if (v === vibeKey) {
         tab.style.border = `2px solid ${data.quoteColor}`;
-        tab.style.background = v === 'kids' ? '#FFF1F2' : v === 'adult' ? '#EDE9FE' : v === 'corporate' ? '#E0F2FE' : '#D1FAE5';
+        tab.style.background = v === 'kids' ? '#FFF5E6' : v === 'adult' ? '#FCE4EA' : v === 'corporate' ? '#DDF4F6' : '#EAF7DA';
       } else {
         tab.style.border = '1px solid var(--border-subtle)';
         tab.style.background = '#FFFFFF';

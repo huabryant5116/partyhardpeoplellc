@@ -9,9 +9,9 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/main.css?v=6.1">
+  <link rel="stylesheet" href="css/main.css?v=6.3">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <style>
     /* Absolute Fail-Safe Header Dropdown Isolation */
@@ -29,12 +29,12 @@
       font-family: inherit;
       font-size: var(--text-sm, 0.875rem);
       font-weight: 600;
-      color: var(--text-secondary, #334155);
+      color: var(--text-secondary, #5C4630);
       cursor: pointer;
       padding: 0.4rem 0;
     }
     .nav-dropdown-trigger:hover {
-      color: var(--primary, #7C3AED);
+      color: var(--primary, #BE3455);
     }
     .nav-dropdown-trigger::after {
       content: '▾';
@@ -53,9 +53,9 @@
       min-width: 360px !important;
       width: 360px !important;
       background: #FFFFFF !important;
-      border: 1px solid rgba(226, 232, 240, 0.95) !important;
+      border: 1px solid rgba(240, 228, 204, 0.95) !important;
       border-radius: 16px !important;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+      box-shadow: 0 20px 45px rgba(43, 29, 14, 0.16), 0 4px 12px rgba(43, 29, 14, 0.06) !important;
       padding: 0.75rem !important;
       z-index: 99999 !important;
       flex-direction: column !important;
@@ -80,12 +80,12 @@
       padding: 0.7rem 0.85rem;
       border-radius: 12px;
       text-decoration: none;
-      color: #0F172A;
+      color: #2B1D0E;
       transition: all 0.18s ease;
       background: transparent;
     }
     .nav-dropdown-item:hover {
-      background: #F8FAFC;
+      background: #FFF9EC;
       transform: translateX(3px);
     }
     .nav-dropdown-icon {
@@ -99,22 +99,22 @@
       flex-shrink: 0;
     }
     .nav-dropdown-title {
-      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-family: var(--font-heading, 'Fredoka', sans-serif);
       font-weight: 700;
       font-size: 0.92rem;
-      color: #0F172A;
+      color: #2B1D0E;
       line-height: 1.25;
     }
     .nav-dropdown-desc {
       font-size: 0.78rem;
-      color: #64748B;
+      color: #7A5F44;
       line-height: 1.35;
       margin-top: 2px;
     }
 
     /* Careers Portal Styles */
     .careers-hero {
-      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+      background: linear-gradient(180deg, #FFF9EC 0%, #FFFFFF 100%);
       padding: 4.5rem 0 3rem 0;
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -137,13 +137,13 @@
     .job-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
-      border-color: rgba(124, 58, 237, 0.3);
+      border-color: rgba(242, 142, 19, 0.3);
     }
     .job-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(43, 29, 14, 0.75);
       backdrop-filter: blur(8px);
       z-index: 10000;
       align-items: center;
@@ -180,28 +180,28 @@
             <button class="nav-link nav-dropdown-trigger" aria-haspopup="true">Experiences</button>
             <div class="nav-dropdown-menu">
               <a href="experience-kids.html" class="nav-dropdown-item">
-                <div class="nav-dropdown-icon" style="background: #FFE4E6; color: #FF476F;">🎈</div>
+                <div class="nav-dropdown-icon" style="background: #FFEBD2; color: #B45309;">🎈</div>
                 <div>
                   <div class="nav-dropdown-title">Kids & Youth Celebrations</div>
                   <div class="nav-dropdown-desc">Live singing, dancing & party games</div>
                 </div>
               </a>
               <a href="experience-adults.html" class="nav-dropdown-item">
-                <div class="nav-dropdown-icon" style="background: #EDE9FE; color: #7C3AED;">🍸</div>
+                <div class="nav-dropdown-icon" style="background: #FCE4EA; color: #BE3455;">🍸</div>
                 <div>
                   <div class="nav-dropdown-title">Adult Social & Milestones</div>
                   <div class="nav-dropdown-desc">Sing-alongs, karaoke & PA sound</div>
                 </div>
               </a>
               <a href="experience-corporate.html" class="nav-dropdown-item">
-                <div class="nav-dropdown-icon" style="background: #E0F2FE; color: #0284C7;">🏢</div>
+                <div class="nav-dropdown-icon" style="background: #DDF4F6; color: #0A6B74;">🏢</div>
                 <div>
                   <div class="nav-dropdown-title">Corporate & Company Events</div>
                   <div class="nav-dropdown-desc">Company picnics, holiday parties & team events</div>
                 </div>
               </a>
               <a href="experience-community.html" class="nav-dropdown-item">
-                <div class="nav-dropdown-icon" style="background: #D1FAE5; color: #10B981;">🎪</div>
+                <div class="nav-dropdown-icon" style="background: #EAF7DA; color: #3F7D20;">🎪</div>
                 <div>
                   <div class="nav-dropdown-title">Community & Festivals</div>
                   <div class="nav-dropdown-desc">School carnivals, church & HOA bashes</div>
@@ -371,7 +371,7 @@
         </div>
 
         <!-- California Safety & Legal Verification Notice -->
-        <div style="background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.5rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.4;">
+        <div style="background: #FFF9EC; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.5rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.4;">
           <strong style="color: var(--text-primary); display: block; margin-bottom: 0.25rem;">🛡️ California Child Safeguarding Notice (AB 506):</strong>
           Party Hard People LLC is dedicated to safety. Selected entertainment and field operations candidates for youth events undergo California Department of Justice / FBI Live Scan fingerprint background clearances prior to solo dispatch.
           <div style="margin-top: 0.5rem;">
@@ -464,7 +464,7 @@
     </div>
   </footer>
 
-  <script src="js/workforce-manager.js?v=6.1"></script>
+  <script src="js/workforce-manager.js?v=6.3"></script>
   <script>
     let currentFilter = 'all';
 
@@ -509,7 +509,7 @@
             ${job.description}
           </p>
 
-          <div style="margin-bottom: 1.5rem; background: #F8FAFC; border-radius: 12px; padding: 1rem; font-size: 0.85rem; color: var(--text-secondary);">
+          <div style="margin-bottom: 1.5rem; background: #FFF9EC; border-radius: 12px; padding: 1rem; font-size: 0.85rem; color: var(--text-secondary);">
             <strong style="color: var(--text-primary); display: block; margin-bottom: 0.35rem;">Key Qualification:</strong>
             ${job.requirements[0]}
           </div>
@@ -599,6 +599,6 @@
       renderJobs();
     });
   </script>
-  <script src="js/nav.js?v=6.1" defer></script>
+  <script src="js/nav.js?v=6.3" defer></script>
 </body>
 </html>

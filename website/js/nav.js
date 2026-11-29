@@ -79,12 +79,22 @@
       'footer .footer-col'
     ];
     var items = [];
-    document.querySelectorAll(selectors.join(',')).forEach(function (el) {
+    function collect(list) {
+    document.querySelectorAll(list.join(',')).forEach(function (el) {
       // Leave interactive widgets alone (party builder, modals, hero, gallery grid).
       if (el.closest('#party-builder, .hero-section, [role="dialog"], .job-modal, .lightbox, #public-gallery-grid, .reveal')) return;
       if (items.indexOf(el) !== -1) return;
+      for (var i = 0; i < items.length; i++) { if (items[i].contains(el) || el.contains(items[i])) return; }
       items.push(el);
     });
+    }
+    // Small pieces first (cards, titles), then the opening block of inner pages
+    // only where it isn't already covered by those pieces.
+    collect(selectors);
+    collect([
+      'main > section:first-of-type:not(.hero-section) > .container > *',
+      'main > section:first-of-type:not(.hero-section) > .container > div > *'
+    ]);
     items.forEach(function (el) {
       el.classList.add('reveal');
       // Stagger siblings so cards in a row cascade in.
