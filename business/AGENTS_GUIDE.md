@@ -132,11 +132,13 @@ You can also type `@` in Claude Code and pick the agent from the list.
 
 ---
 
-## 6. Issues the agents found in your website (worth fixing soon)
+## 6. Website status
 
-1. **Admin portal is not secure.** `website/admin.html` has the PIN written into the page code, plus a URL that skips the PIN (`?pin=…` / `?auth=admin`). Anyone who views the page source can get in. Fix this with real login before any real customer data goes there.
-2. **Email typo:** `bookings@partypeoplellc.com` (missing "hard") appears on 6 places on the site, so customers emailing it may never reach you.
-3. **Site vs. reality:** the site advertises bounce houses and lighting, with "starting at" prices of $180–$350, while you own tables, chairs and a PA and charge $400–$800. Mismatches like this create customer disputes.
-4. **Placeholder staff** names and emails appear on some pages. Confirm or remove them before you promote the site.
+Fixed: the bookings email (bookings@partyhardpeoplellc.com), a real server-side Owner Portal login, site content that only advertises your tables, chairs and PA system, and placeholder staff, reviews and photos removed.
 
-Ask website-developer to fix any of these when you're ready.
+Still open (ask website-developer when you're ready):
+1. Header buttons don't fit on phone screens, so pages scroll sideways.
+2. Owner Portal data (inquiries, quotes, gallery uploads, job posts) only saves in your own browser. It needs a real database before it's reliable.
+3. Site photos are stock images, so swap in real party photos (with parents' permission).
+4. `legal.html` and `terms.html` disagree on whether the deposit is refundable. Decide which is right.
+5. Confirm the estimate prices: host from $400, tables $12, chairs $3, PA-only $150.

@@ -27,14 +27,15 @@
 ## Business
 - **Website:** partyhardpeoplellc.com (this repo; Netlify; site lives in `website/`).
 - **Phone (public):** 714-609-5261
-- **Email (public):** hello@partyhardpeoplellc.com — TODO confirm the bookings address
-  (the site currently shows `bookings@partypeoplellc.com`, which looks like a typo).
+- **Email (public):** bookings@partyhardpeoplellc.com (bookings) · hello@partyhardpeoplellc.com (general)
 - **Services:** singing & dancing entertainment, party hosting/MC, games, party planning,
   equipment rentals.
 - **Gear owned today:** tables, chairs, PA system. TODO: exact quantities
   (e.g. # of tables, # of chairs, PA model, mics).
-- **Gear NOT owned yet:** cargo van, bounce houses, lighting, generators (the website
-  lists some of these — agents must not sell what isn't owned or reliably sub-rented).
+- **Gear NOT owned yet:** cargo van, bounce houses, lighting, generators. The website only
+  advertises tables, chairs, and the PA. Agents must not sell what isn't owned.
+- **Website estimate prices (TODO confirm):** host package from $400 (2 hrs, PA + mics
+  included); tables $12 each; chairs $3 each; PA-only rental $150. Set in `website/js/app.js`.
 - **Typical party price:** $400–$800. Deposit: 25% of accepted quote. Quotes valid 7 days.
 - **Service area:** Orange County home base; website also advertises Los Angeles and
   San Diego. TODO: travel fee rule (e.g. free within X miles, then $Y/mile).

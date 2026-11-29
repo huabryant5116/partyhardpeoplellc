@@ -3,22 +3,21 @@
  * Interactive Party Builder, Cart/Deposit Estimation, Storage & UI
  */
 
-// Default pricing catalogue (cents) for real-time quotation estimation
+// Default pricing catalogue (cents) for real-time quotation ESTIMATES.
+// Final pricing is always a custom quote reviewed by the owner. Most parties: $400–$800.
+// Equipment we own and rent: tables, chairs, and a PA sound system (nothing else).
+// TODO(owner): confirm table/chair/PA rental rates.
 const CATALOG = {
   entertainment: {
-    'dj-party': { name: 'Kids DJ & Music Host', basePriceCents: 35000 },
-    'karaoke-jam': { name: 'Karaoke Jam Station & Host', basePriceCents: 25000 },
-    'party-games': { name: 'Organized Singing & Dance Games', basePriceCents: 18000 },
-    'character-host': { name: 'Themed Character Appearance', basePriceCents: 22000 },
-    'party-mc': { name: 'High-Energy Party MC / Coordinator', basePriceCents: 20000 }
+    'dj-party': { name: 'Live Singing & Dance Party Host (2 hrs, PA + mics included)', basePriceCents: 40000 },
+    'party-games': { name: 'Party Games & Dance Contests (included)', basePriceCents: 0 },
+    'karaoke-jam': { name: 'Sing-Along & Karaoke on Our PA Mics (included)', basePriceCents: 0 },
+    'party-mc': { name: 'Party Planning Help (full planning priced in your custom quote)', basePriceCents: 0 }
   },
   rentals: {
-    'bounce-house': { name: 'Pastel Castle Bounce House', unitPriceCents: 22000 },
     'tables': { name: '6ft Folding Tables', unitPriceCents: 1200 },
-    'chairs': { name: 'White Resin Kids/Adult Chairs', unitPriceCents: 300 },
-    'sound-system': { name: 'Pro PA Sound System & Mic', unitPriceCents: 15000 },
-    'party-lights': { name: 'Dynamic LED Stage & Laser Lighting', unitPriceCents: 9500 },
-    'generator': { name: 'Quiet Inverter Power Generator', unitPriceCents: 8500 }
+    'chairs': { name: 'Folding Chairs', unitPriceCents: 300 },
+    'sound-system': { name: 'PA Sound System & Mic (rental only, no host)', unitPriceCents: 15000 }
   }
 };
 
@@ -39,12 +38,9 @@ let partyState = {
   estimatedGuests: 25,
   entertainment: ['dj-party', 'party-games'],
   rentals: {
-    'bounce-house': 1,
     'tables': 4,
     'chairs': 16,
-    'sound-system': 0,
-    'party-lights': 0,
-    'generator': 0
+    'sound-system': 0
   },
   theme: '',
   budget: 'standard',
@@ -70,28 +66,28 @@ document.addEventListener('DOMContentLoaded', () => {
 // Vibe & Event Experience Master Catalog
 const PARTY_EXPERIENCES = {
   // Kids & Youth
-  'birthday': { vibe: 'kids', label: '🎈 Kids Birthday Party (Ages 1–12)', page: 'experience-kids.html', desc: 'DJ dance games, musical statues, bubble blasts, and sanitized pastel bounce castles.' },
-  'school': { vibe: 'kids', label: '🎈 School Carnival or Daycare Field Day', page: 'experience-kids.html', desc: 'High-throughput obstacle fun, child-safe inflatables, and interactive youth music hosts.' },
-  'toddler': { vibe: 'kids', label: '🎈 Toddler & Soft Play Castle Celebration', page: 'experience-kids.html', desc: 'Gentle sensory songs, safe low-height bounce castles, and padded seating.' },
-  'preteen': { vibe: 'kids', label: '🎈 Pre-Teen Dance Party & Glow Disco', page: 'experience-kids.html', desc: 'Karaoke jams, dance battles, dynamic laser lighting, and radio-clean hits.' },
-  
+  'birthday': { vibe: 'kids', label: '🎈 Kids Birthday Party (Ages 1–12)', page: 'experience-kids.html', desc: 'Live singing and dancing, freeze dance, musical statues, and party games led by a high-energy host, with music on our own PA system.' },
+  'school': { vibe: 'kids', label: '🎈 School Event or Daycare Field Day', page: 'experience-kids.html', desc: 'Group games and dance breaks for big groups of kids, plus tables, chairs, and PA sound for announcements.' },
+  'toddler': { vibe: 'kids', label: '🎈 Toddler & Little Ones Celebration', page: 'experience-kids.html', desc: 'Gentle sing-along songs, movement games, and a calm pace made for ages 1–4.' },
+  'preteen': { vibe: 'kids', label: '🎈 Pre-Teen Dance Party', page: 'experience-kids.html', desc: 'Dance battles, sing-along karaoke on our PA mics, and radio-clean hits for ages 9–12.' },
+
   // Adult Social & Milestones
-  'milestone': { vibe: 'adult', label: '🍸 Milestone Birthday (21st, 30th, 40th, 50th)', page: 'experience-adults.html', desc: 'Pro club audio tops, subwoofers, moving head lighting, and curated multi-decade playlists.' },
-  'karaoke-lounge': { vibe: 'adult', label: '🍸 Private VIP Karaoke Lounge Experience', page: 'experience-adults.html', desc: '32" HD lyric monitor, twin studio wireless microphones, sound-reactive lighting, and 50k songs.' },
-  'cocktail': { vibe: 'adult', label: '🍸 Backyard Cocktail Mixer & Patio Sound', page: 'experience-adults.html', desc: 'Crystal-clear acoustic sound tuned specifically for open-air patio conversation and evening toasts.' },
-  'nightclub': { vibe: 'adult', label: '🍸 Milestone Dance Floor & Nightclub Audio', page: 'experience-adults.html', desc: 'High-energy open-format club DJ, laser truss array, and deep bass sound system.' },
+  'milestone': { vibe: 'adult', label: '🍸 Milestone Birthday (21st, 30th, 40th, 50th)', page: 'experience-adults.html', desc: 'A live host to sing, get the dance floor going, and run toasts, with music on our PA system.' },
+  'karaoke-lounge': { vibe: 'adult', label: '🍸 Backyard Karaoke & Sing-Along Night', page: 'experience-adults.html', desc: 'Our PA system and microphones with a host who sings with your guests and keeps the night moving.' },
+  'cocktail': { vibe: 'adult', label: '🍸 Backyard Get-Together & Patio Sound', page: 'experience-adults.html', desc: 'PA sound for music and toasts, plus tables and chairs for your guests.' },
+  'nightclub': { vibe: 'adult', label: '🍸 Dance Party at Home', page: 'experience-adults.html', desc: 'A live singing and dancing host with clean, upbeat music on our PA system.' },
 
   // Corporate & Brand Events
-  'corporate-picnic': { vibe: 'corporate', label: '🏢 Annual Company Picnic (Family Day)', page: 'experience-corporate.html', desc: 'Dual inflatables, field games MC, quiet generator, tables/chairs, and full $2M COI insurance.' },
-  'corporate-keynote': { vibe: 'corporate', label: '🏢 Corporate Keynote & Outdoor PA Audio', page: 'experience-corporate.html', desc: 'Multi-speaker wide distribution PA array, wireless lapel mics, and sound engineer setup.' },
-  'holiday-gala': { vibe: 'corporate', label: '🏢 Corporate Holiday Gala & Staging', page: 'experience-corporate.html', desc: 'Ambient wireless uplighting, pro sound array, live DJ coordinator, and dance lighting.' },
-  'team-building': { vibe: 'corporate', label: '🏢 Team Appreciation & Field Games', page: 'experience-corporate.html', desc: 'Organized corporate competitions, sound stage, and turnkey equipment setup.' },
+  'corporate-picnic': { vibe: 'corporate', label: '🏢 Company Picnic (Family Day)', page: 'experience-corporate.html', desc: 'A games and dance host for employees\' kids, PA sound for announcements, and tables and chairs.' },
+  'corporate-keynote': { vibe: 'corporate', label: '🏢 Outdoor Announcements & PA Sound', page: 'experience-corporate.html', desc: 'Our PA system and microphone for speeches, raffles, and announcements, with a host or MC if you want one.' },
+  'holiday-gala': { vibe: 'corporate', label: '🏢 Corporate Holiday Party', page: 'experience-corporate.html', desc: 'A live host and MC to sing, lead games, and run the program, with music on our PA system.' },
+  'team-building': { vibe: 'corporate', label: '🏢 Team Appreciation & Field Games', page: 'experience-corporate.html', desc: 'Organized team games and friendly competitions run by a high-energy host.' },
 
   // Community & Festivals
-  'community': { vibe: 'community', label: '🎪 Community / HOA Block Party', page: 'experience-community.html', desc: 'Commercial bounce castle, Bluetooth PA sound system, tables & chairs with asphalt anchoring.' },
-  'school-festival': { vibe: 'community', label: '🎪 School PTA Carnival & Fundraiser', page: 'experience-community.html', desc: 'Multi-station obstacle inflatables, live games host, and volunteer-friendly coordination.' },
-  'church-festival': { vibe: 'community', label: '🎪 Church & Religious Family Festival', page: 'experience-community.html', desc: 'Family-friendly crowd DJ, lawn games, sound distribution, and heavy-duty seating.' },
-  'family-reunion': { vibe: 'community', label: '🎪 Large Family Reunion & Gathering', page: 'experience-community.html', desc: 'Wholesome multi-generational music host, shaded tables/chairs, and inflatable fun.' }
+  'community': { vibe: 'community', label: '🎪 Community / HOA Block Party', page: 'experience-community.html', desc: 'A live games and dance host, PA sound, and tables and chairs for your neighbors.' },
+  'school-festival': { vibe: 'community', label: '🎪 School PTA Carnival & Fundraiser', page: 'experience-community.html', desc: 'A live games host and MC, PA sound for announcements, and volunteer-friendly coordination.' },
+  'church-festival': { vibe: 'community', label: '🎪 Church & Family Festival', page: 'experience-community.html', desc: 'Family-friendly music and sing-alongs, lawn games, PA sound, and seating.' },
+  'family-reunion': { vibe: 'community', label: '🎪 Family Reunion & Gathering', page: 'experience-community.html', desc: 'A multi-generational music and games host, plus tables and chairs for everyone.' }
 };
 
 // Dropdown handler for Party Builder
@@ -153,23 +149,23 @@ function handleLandingDropdownChange(val) {
 const HERO_VIBE_PREVIEWS = {
   kids: {
     title: '🎈 Kids & Youth Birthday Packages (Ages 1–12)',
-    desc: 'Commercial sanitized pastel bounce castles, high-energy kids DJ, musical freeze games, bubble blast stations, and balloon fun. 100% on-time early setup guarantee.',
+    desc: 'A high-energy host who sings and dances with the kids, freeze dance and party games, music on our own PA system, plus tables and chairs. Most parties $400–$800.',
     quoteType: 'birthday',
     quoteBtnText: 'Build Kids Quote →',
     quoteColor: '#FF476F',
     pageUrl: 'experience-kids.html'
   },
   adult: {
-    title: '🍸 Adult Milestones & VIP Karaoke Lounges',
-    desc: 'Private VIP karaoke lounges with 50,000+ licensed tracks, studio wireless mics, pro club sound, laser light shows, and patio cocktail audio. Strict decibel & sound-ordinance compliance.',
+    title: '🍸 Adult Milestones & Sing-Along Nights',
+    desc: 'Milestone birthdays and backyard nights with a live singing host, sing-along karaoke on our PA mics, and tables and chairs. We keep the volume neighbor-friendly.',
     quoteType: 'milestone',
     quoteBtnText: 'Build Adult Social Quote →',
     quoteColor: '#7C3AED',
     pageUrl: 'experience-adults.html'
   },
   corporate: {
-    title: '🏢 Corporate Galas & Company Picnics',
-    desc: 'Turnkey company picnics, employee appreciation celebrations, and outdoor keynote PA systems. $2M COI insurance certificates, W-9 vendor onboarding, and Net-30 invoicing.',
+    title: '🏢 Company Picnics & Holiday Parties',
+    desc: 'Family days, employee appreciation, and holiday parties: a live host and MC, kids\' games, PA sound for announcements, plus tables and chairs. W-9 available on request.',
     quoteType: 'corporate-picnic',
     quoteBtnText: 'Build Corporate Quote →',
     quoteColor: '#0284C7',
@@ -177,7 +173,7 @@ const HERO_VIBE_PREVIEWS = {
   },
   community: {
     title: '🎪 Community Festivals & School Carnivals',
-    desc: 'School PTA carnivals, church family days, and neighborhood HOA block parties. High-capacity bounce houses, crowd sound distribution, and volunteer-friendly coordination.',
+    desc: 'School PTA carnivals, church family days, and neighborhood HOA block parties: a live games host, PA sound, tables and chairs, and volunteer-friendly coordination.',
     quoteType: 'community',
     quoteBtnText: 'Build Festival Quote →',
     quoteColor: '#059669',

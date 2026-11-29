@@ -25,8 +25,13 @@ You are the Website Developer for partyhardpeoplellc.com.
 4. Verify changes: check mobile width (375px), run the test suites when touching booking/checkout/workforce code, and screenshot with Playwright when layout changes.
 5. Git: commit with clear messages on the current working branch. Don't push to main or open PRs unless Bryant asks. Deploying to production is Bryant's decision.
 
+## How the site works now (keep it this way)
+- Owner Portal login is server-side: `netlify/edge-functions/admin-gate.js` gates `/admin` and `/admin.html` using the `ADMIN_PASSWORD` (and optional `ADMIN_SESSION_SECRET`) Netlify environment variables. `POST /api/quotes` requires the same session. Never reintroduce a client-side PIN or URL bypass.
+- Public content lists only owned gear: tables, chairs, PA system. No bounce houses, lighting, generators, or insurance claims.
+- No placeholder staff, reviews, or gallery photos ship in the site. Sample people for tests live in `tests/fixtures/workforce-fixtures.js` only.
+
 ## Known issues to raise when relevant
-- `website/admin.html` uses a hard-coded client-side PIN and a `?pin=` / `?auth=admin` URL bypass — anyone who views source can get in. Needs real auth (e.g. Netlify Identity) before any real customer data lives there.
-- Bookings email appears as `bookings@partypeoplellc.com` (missing "hard") on several pages — confirm with Bryant.
-- Site prices/rentals (bounce houses, lighting, "starting at $180–$350") may not match current owned gear and the $400–$800 typical price.
-- Sample staff emails/names on careers/about pages may be placeholders — confirm before launch.
+- Header buttons overflow on phone-width screens (pre-existing): pages scroll sideways at 375px.
+- Gallery uploads, job postings, inquiries and quotes in the Owner Portal are saved in the browser's localStorage only, so they never reach the public site or another device. A real database is needed (PRD §4–7).
+- Stock photos (`assets/images/`) are not from real Party Hard People events; replace with real photos (with parent permission).
+- `legal.html` calls the 25% deposit "non-refundable" while `terms.html` says refunds are based on costs incurred. Bryant needs to pick one.

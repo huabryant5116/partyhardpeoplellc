@@ -7,83 +7,9 @@
 const GALLERY_STORAGE_KEY = 'php_gallery_items';
 
 // Default curated showcase items covering all 4 experience pillars
-const DEFAULT_GALLERY_ITEMS = [
-  {
-    id: 'gal-def-1',
-    title: "Maya's 6th Birthday Bash",
-    category: 'kids',
-    categoryName: 'Kids & Youth',
-    city: 'Pasadena, CA',
-    venueType: 'Private Residence Lawn',
-    equipment: ['Kids DJ & Music Host', 'Dynamic LED Stage Lighting', 'Interactive Dance Games'],
-    description: 'High-energy musical statues, bubble blast dance-offs, and custom kid-friendly playlist with host Leo.',
-    imageUrl: 'assets/images/hero-celebration.jpg',
-    featured: true,
-    verifiedRelease: true,
-    dateAdded: '2026-10-15',
-    isCustom: false
-  },
-  {
-    id: 'gal-def-2',
-    title: 'Outdoor Castle Play Festival',
-    category: 'inflatables',
-    categoryName: 'Bounce Castles',
-    city: 'Irvine, CA',
-    venueType: 'Backyard Celebration',
-    equipment: ['Pastel Castle Bounce House', '6ft Folding Tables', 'White Resin Chairs'],
-    description: 'Aesthetic all-white and pastel bounce setup with safety matting and sanitized commercial vinyl.',
-    imageUrl: 'assets/images/bounce-rentals.jpg',
-    featured: true,
-    verifiedRelease: true,
-    dateAdded: '2026-10-18',
-    isCustom: false
-  },
-  {
-    id: 'gal-def-3',
-    title: '40th Milestone Birthday & Karaoke Lounge',
-    category: 'adult-social',
-    categoryName: 'Adult Social & Milestones',
-    city: 'Newport Beach, CA',
-    venueType: 'Private Residence Patio',
-    equipment: ['VIP Karaoke Jam Station', 'Pro PA Sound System & Subwoofer', 'Laser & Mood Lighting'],
-    description: 'Twin wireless microphones, live lyric display, and subwoofer dance audio under the stars for an unforgettable 40th birthday.',
-    imageUrl: 'assets/images/sound-lighting.jpg',
-    featured: true,
-    verifiedRelease: true,
-    dateAdded: '2026-10-21',
-    isCustom: false
-  },
-  {
-    id: 'gal-def-4',
-    title: 'Annual Tech Summit Picnic & Sound Stage',
-    category: 'corporate',
-    categoryName: 'Corporate & Brand Galas',
-    city: 'Irvine Spectrum, CA',
-    venueType: 'Corporate Campus Lawn',
-    equipment: ['Keynote PA Audio Array', 'Dual Wireless Lapel & Handheld Mics', 'Quiet Inverter Generator'],
-    description: 'Crisp outdoor CEO keynote amplification, team field games, and background music distribution with full $2M COI insurance.',
-    imageUrl: 'assets/images/hero-celebration.jpg',
-    featured: true,
-    verifiedRelease: true,
-    dateAdded: '2026-10-22',
-    isCustom: false
-  },
-  {
-    id: 'gal-def-5',
-    title: 'Sunset Elementary Carnival & Games',
-    category: 'community',
-    categoryName: 'Community & Festivals',
-    city: 'Pasadena, CA',
-    venueType: 'Elementary School Field',
-    equipment: ['Pastel Bounce Castle', 'Field Games Host & PA', '10 Tables & 40 Chairs'],
-    description: 'Continuous throughput student carnival with obstacle games, musical trivia, and crowd safety announcements.',
-    imageUrl: 'assets/images/bounce-rentals.jpg',
-    featured: false,
-    verifiedRelease: true,
-    dateAdded: '2026-10-22',
-    isCustom: false
-  }
-];
+// No placeholder photos: the public gallery only shows real event photos the owner
+// adds (with parents' permission). Add default items here once you have them.
+const DEFAULT_GALLERY_ITEMS = [];
 
 class GalleryManager {
   static getItems() {
@@ -160,7 +86,7 @@ class GalleryManager {
       'dj-dance': 'Kids DJ & Dance',
       'inflatables': 'Bounce Castles',
       'adult-social': 'Adult Social & Milestones',
-      'corporate': 'Corporate & Brand Galas',
+      'corporate': 'Corporate & Company Events',
       'community': 'Community & Festivals',
       'karaoke': 'Karaoke Jam & Audio',
       'games': 'Organized Party Games',

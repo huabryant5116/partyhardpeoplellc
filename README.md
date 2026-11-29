@@ -49,7 +49,9 @@ Because this platform is built with **zero external dependencies** using standar
    # Via Python (if installed)
    python -m http.server 3000
    ```
-3. **Owner Portal Access:**  
+3. **Owner Portal Access (password login):**  
+   On Netlify, set the environment variables `ADMIN_PASSWORD` (required) and `ADMIN_SESSION_SECRET` (recommended, a long random string), then redeploy. Visit `/admin.html` and log in. Without `ADMIN_PASSWORD` the portal stays locked. The login is enforced by `netlify/edge-functions/admin-gate.js`, so it only works on Netlify (or `netlify dev`), not when opening the file directly.  
+   Previously: 
    Navigate to [admin.html](file:///C:/Users/hua.bryant5116/.gemini/antigravity-ide/scratch/party-hard-people/admin.html) to review submitted customer inquiries, customize travel fees, issue locked 7-day quotes, and inspect equipment inventory.
 
 ---
