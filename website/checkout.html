@@ -43,6 +43,14 @@
       color: var(--accent-emerald);
       background: rgba(16, 185, 129, 0.12);
     }
+    @media (max-width: 640px) {
+      .checkout-card { padding: 1.25rem; }
+      .step-pill { font-size: 0.72rem; padding: 0.5rem 0.25rem; }
+      .co-steps { gap: 0.35rem !important; }
+      .co-btn-row { flex-direction: column-reverse; }
+      .co-btn-row > * { width: 100%; flex: none !important; }
+      .co-btn-row .btn { white-space: normal; }
+    }
   </style>
 </head>
 <body>
@@ -89,7 +97,7 @@
       </div>
 
       <!-- Step Navigation Indicators -->
-      <div style="display: flex; gap: 0.75rem; margin-bottom: 2.25rem;">
+      <div class="co-steps" style="display: flex; gap: 0.75rem; margin-bottom: 2.25rem;">
         <div id="co-ind-1" class="step-pill active">1. Summary</div>
         <div id="co-ind-2" class="step-pill">2. E-Sign</div>
         <div id="co-ind-3" class="step-pill">3. 25% Deposit</div>
@@ -105,9 +113,9 @@
             <div>
               <span class="badge badge-coral" id="co-event-vibe">Kids Birthday Celebration</span>
               <h3 id="co-client-name" style="font-size: 1.25rem; margin-top: 0.35rem; margin-bottom: 0.2rem; color: var(--text-primary);">
-                Client: Sarah Jenkins
+                Sample Quote
               </h3>
-              <div id="co-client-contact" style="font-size: 0.88rem; color: var(--text-secondary);">(555) 012-3456 • sarah@example.com</div>
+              <div id="co-client-contact" style="font-size: 0.88rem; color: var(--text-secondary);">Your quote details load here</div>
             </div>
             <div style="text-align: right;">
               <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Event Date</div>
@@ -117,7 +125,7 @@
           </div>
 
           <div style="margin-bottom: 1rem; font-size: 0.92rem; color: var(--text-secondary);">
-            <strong>Location:</strong> <span id="co-event-venue">Newport Beach, CA (Outdoor Lawn)</span>
+            <strong>Location:</strong> <span id="co-event-venue">Orange County, CA</span>
           </div>
 
           <div>
@@ -126,19 +134,15 @@
             </div>
             <ul id="co-items-list" style="list-style: none; padding: 0; margin: 0; font-size: 0.92rem;">
               <li style="display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px dashed var(--border-subtle);">
-                <span>🎭 Kids DJ & Music Host (Interactive Dance Games)</span>
-                <strong>$350.00</strong>
+                <span>🎤 Live Singing & Dance Party Host (2 hrs, PA + mics)</span>
+                <strong>$400.00</strong>
               </li>
               <li style="display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px dashed var(--border-subtle);">
-                <span>📦 Commercial Pastel Castle Bounce House (Hospital-Sanitized)</span>
-                <strong>$220.00</strong>
-              </li>
-              <li style="display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px dashed var(--border-subtle);">
-                <span>📦 6ft Heavy-Duty Tables (x4) & White Resin Chairs (x16)</span>
+                <span>📦 6ft Folding Tables (x4) & Folding Chairs (x16)</span>
                 <strong>$96.00</strong>
               </li>
               <li style="display: flex; justify-content: space-between; padding: 0.4rem 0;">
-                <span>🚚 Standard SoCal Local Travel & Staging</span>
+                <span>🚚 Local Travel & Setup</span>
                 <strong>$40.00</strong>
               </li>
             </ul>
@@ -149,23 +153,23 @@
         <div style="background: rgba(124, 58, 237, 0.06); border: 2px solid var(--primary-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
           <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 1rem;">
             <span style="color: var(--text-secondary);">Total Event Package:</span>
-            <strong id="co-subtotal" style="font-size: 1.15rem; color: var(--text-primary);">$706.00</strong>
+            <strong id="co-subtotal" style="font-size: 1.15rem; color: var(--text-primary);">$536.00</strong>
           </div>
           <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 1.25rem; color: var(--accent-emerald); font-weight: 800;">
             <span>Initial 25% Deposit Due Today:</span>
-            <span id="co-deposit">$176.50</span>
+            <span id="co-deposit">$134.00</span>
           </div>
           <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); border-top: 1px dashed var(--border-subtle); padding-top: 0.5rem;">
             <span>Remaining 75% Balance (Due Event Day):</span>
-            <span id="co-balance">$529.50</span>
+            <span id="co-balance">$402.00</span>
           </div>
         </div>
 
         <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 1rem; margin-bottom: 1.75rem; font-size: 0.88rem; color: #065F46; line-height: 1.45;">
-          ✓ <strong>100% Weather-Flex Guarantee:</strong> If rain threatens your party date, transfer your deposit to any reschedule date within 12 months with no penalty.
+          ✓ <strong>Weather-Flex Rescheduling:</strong> If weather makes your outdoor party unsafe, move it to an available date within 12 months and your deposit transfers in full.
         </div>
 
-        <div style="display: flex; justify-content: space-between; gap: 1rem;">
+        <div class="co-btn-row" style="display: flex; justify-content: space-between; gap: 1rem;">
           <a href="index.html#quote-builder" class="btn btn-secondary" style="flex: 1; justify-content: center;">Edit Preferences</a>
           <button type="button" id="btn-co-step1-next" class="btn btn-primary btn-glow btn-lg" onclick="coGoToStep(2)" style="flex: 2; justify-content: center;">
             Next: Review Agreement & E-Sign &rarr;
@@ -179,10 +183,11 @@
       <div id="co-step-2" style="display: none;">
         <div style="background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; max-height: 200px; overflow-y: auto; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem;">
           <strong style="color: var(--text-primary); display: block; margin-bottom: 0.5rem; font-size: 0.95rem;">Party Hard People LLC — Event Service Terms & Policies:</strong>
-          <p style="margin-bottom: 0.5rem;"><strong>1. Setup & Venue Access:</strong> Party Hard People setup technicians will arrive 60 to 90 minutes prior to scheduled start time. Client guarantees flat surface access (grass, turf, or indoor) and standard electrical power within 75 feet.</p>
-          <p style="margin-bottom: 0.5rem;"><strong>2. Child Safeguarding & Safety:</strong> Inflatables require adult supervision at all times. All company entertainers dispatched to children's parties have cleared California AB 506 Live Scan fingerprint background checks.</p>
-          <p style="margin-bottom: 0.5rem;"><strong>3. Deposit & Balance Due:</strong> The 25% initial deposit is applied toward your event total and officially locks your performers and rental gear. The remaining 75% balance is due on event day prior to entertainment start time.</p>
-          <p><strong>4. Rescheduling Policy:</strong> You may reschedule your event up to 24 hours prior to scheduled start time and apply 100% of your deposit toward any new date within 12 months.</p>
+          <p style="margin-bottom: 0.5rem;"><strong>1. Setup & Venue Access:</strong> Your Party Hard People host will arrive 60 to 90 minutes prior to scheduled start time. Client guarantees flat surface access (grass, turf, or indoor) and standard electrical power within 75 feet.</p>
+          <p style="margin-bottom: 0.5rem;"><strong>2. Child Safeguarding & Safety:</strong> Children must be supervised by a parent or guardian at all times. Our host is CPR certified and works within sight of parents and guardians.</p>
+          <p style="margin-bottom: 0.5rem;"><strong>3. Deposit & Balance Due:</strong> The 25% deposit is <strong>non-refundable</strong>. It is applied toward your event total and locks your host and rental equipment. Any refund, partial refund, or credit toward a future date is at the sole discretion of Party Hard People LLC. The remaining 75% balance is due on event day prior to entertainment start time.</p>
+          <p style="margin-bottom: 0.5rem;"><strong>4. Weather Rescheduling:</strong> If weather makes an outdoor event unsafe (such as rain, winds over 15 mph, or an official weather warning), you may move your event to an available date within 12 months and your deposit transfers in full. Other date changes are at the discretion of Party Hard People LLC.</p>
+          <p><strong>5. If We Cancel:</strong> If Party Hard People LLC cancels or cannot perform for any reason, including illness or emergency, we will refund everything you have paid within 7 days, or, if you prefer, move your event to a new available date.</p>
         </div>
 
         <!-- HTML5 Signature Pad -->
@@ -205,12 +210,12 @@
 
         <div style="margin-bottom: 1.75rem;">
           <label style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; font-size: 0.88rem; color: var(--text-primary); font-weight: 600;">
-            <input type="checkbox" id="co-agreement-check" checked style="margin-top: 3px;">
-            <span>I acknowledge that I am an authorized adult, accept the Event Service Agreement & Liability Terms, and authorize the 25% deposit charge.</span>
+            <input type="checkbox" id="co-agreement-check" style="margin-top: 3px;">
+            <span>I acknowledge that I am an authorized adult, accept the Event Service Agreement & Liability Terms, understand the 25% deposit is non-refundable, and authorize the deposit charge.</span>
           </label>
         </div>
 
-        <div style="display: flex; justify-content: space-between; gap: 1rem;">
+        <div class="co-btn-row" style="display: flex; justify-content: space-between; gap: 1rem;">
           <button type="button" class="btn btn-secondary" onclick="coGoToStep(1)" style="flex: 1; justify-content: center;">&larr; Back</button>
           <button type="button" class="btn btn-primary btn-glow" onclick="coGoToStep(3)" style="flex: 2; justify-content: center;">
             Next: Pay 25% Deposit &rarr;
@@ -226,7 +231,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem;">
             <div>
               <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em;">Authorized Charge Today</span>
-              <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-emerald);" id="co-pay-display-amt">$176.50</div>
+              <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-emerald);" id="co-pay-display-amt">$134.00</div>
             </div>
             <div style="text-align: right;">
               <span class="badge" style="background: rgba(16, 185, 129, 0.12); color: #059669; font-size: 0.8rem;">🔒 256-Bit SSL Encrypted</span>
@@ -251,10 +256,10 @@
               <span>💳 Visa, MC, Amex, Discover</span>
             </div>
 
-            <div style="display: flex; justify-content: space-between; gap: 1rem;">
+            <div class="co-btn-row" style="display: flex; justify-content: space-between; gap: 1rem;">
               <button type="button" class="btn btn-secondary" onclick="coGoToStep(2)" style="flex: 1; justify-content: center;">&larr; Back</button>
               <button type="button" class="btn btn-primary btn-glow btn-lg" id="co-pay-btn" onclick="coProcessPayment(event)" style="flex: 2; justify-content: center;">
-                <span id="co-pay-btn-label">Pay 25% Deposit via Stripe ($176.50) &rarr;</span>
+                <span id="co-pay-btn-label">Pay 25% Deposit via Stripe ($134.00) &rarr;</span>
               </button>
             </div>
           </div>
@@ -288,10 +293,10 @@
           </div>
 
           <div style="font-size: 0.92rem; line-height: 1.6; color: var(--text-primary);">
-            <div><strong>Client Name:</strong> <span id="co-receipt-client">Sarah Jenkins</span></div>
+            <div><strong>Client Name:</strong> <span id="co-receipt-client">—</span></div>
             <div><strong>Event Date & Venue:</strong> <span id="co-receipt-event">Nov 14, 2026 • Newport Beach, CA</span></div>
-            <div><strong>Deposit Authorized:</strong> <span id="co-receipt-deposit" style="color: var(--accent-emerald); font-weight: 700;">$176.50</span> via <span id="co-receipt-card">Visa •••• 4242</span></div>
-            <div><strong>Remaining 75% Balance:</strong> <span id="co-receipt-balance" style="color: var(--text-primary); font-weight: 700;">$529.50</span> (Due day of event prior to entertainer setup)</div>
+            <div><strong>Deposit Authorized:</strong> <span id="co-receipt-deposit" style="color: var(--accent-emerald); font-weight: 700;">$134.00</span> via <span id="co-receipt-card">Visa •••• 4242</span></div>
+            <div><strong>Remaining 75% Balance:</strong> <span id="co-receipt-balance" style="color: var(--text-primary); font-weight: 700;">$402.00</span> (Due day of event prior to entertainer setup)</div>
             <div style="margin-top: 0.75rem; font-size: 0.85rem; color: #059669; font-weight: 600;">
               ✓ Dispatched to Party Hard People California AB 506 Certified Staffing Dispatcher
             </div>
@@ -324,7 +329,7 @@
       step: 1,
       sigDrawn: false,
       sigDataUrl: null,
-      subtotalCents: 70600,
+      subtotalCents: 53600,
       depositCents: 17650,
       balanceCents: 52950
     };
@@ -424,14 +429,14 @@
             document.getElementById('co-event-venue').textContent = `${inq.details.address || inq.details.cityZip || ''} (${inq.details.venueType || 'Outdoor'})`;
           }
           if (inq.estimate) {
-            coState.subtotalCents = inq.estimate.subtotalCents || 70600;
+            coState.subtotalCents = inq.estimate.subtotalCents || 53600;
             coState.depositCents = inq.estimate.depositCents || 17650;
             coState.balanceCents = inq.estimate.balanceCents || 52950;
-            document.getElementById('co-subtotal').textContent = inq.estimate.subtotalFormatted || '$706.00';
-            document.getElementById('co-deposit').textContent = inq.estimate.depositFormatted || '$176.50';
-            document.getElementById('co-balance').textContent = inq.estimate.balanceFormatted || '$529.50';
-            document.getElementById('co-pay-display-amt').textContent = inq.estimate.depositFormatted || '$176.50';
-            document.getElementById('co-pay-btn-label').textContent = `Authorize 25% Deposit (${inq.estimate.depositFormatted || '$176.50'})`;
+            document.getElementById('co-subtotal').textContent = inq.estimate.subtotalFormatted || '$536.00';
+            document.getElementById('co-deposit').textContent = inq.estimate.depositFormatted || '$134.00';
+            document.getElementById('co-balance').textContent = inq.estimate.balanceFormatted || '$402.00';
+            document.getElementById('co-pay-display-amt').textContent = inq.estimate.depositFormatted || '$134.00';
+            document.getElementById('co-pay-btn-label').textContent = `Authorize 25% Deposit (${inq.estimate.depositFormatted || '$134.00'})`;
           }
         }
       }

@@ -188,6 +188,13 @@
   </div>
 
   <!-- Dependencies -->
+  <script src="fixtures/workforce-fixtures.js"></script>
+  <script>
+    // Load fictional sample data for testing only (the live site ships with none).
+    localStorage.setItem('php_wf_positions', JSON.stringify(WF_TEST_FIXTURES.positions));
+    localStorage.setItem('php_wf_applications', JSON.stringify(WF_TEST_FIXTURES.applications));
+    localStorage.setItem('php_wf_employees', JSON.stringify(WF_TEST_FIXTURES.employees));
+  </script>
   <script src="../website/js/workforce-manager.js?v=test"></script>
   <script src="../website/js/gallery-manager.js?v=test"></script>
   <script src="../website/js/app.js?v=test"></script>
@@ -280,6 +287,9 @@
         localStorage.removeItem('php_wf_competencies');
         localStorage.removeItem('php_wf_assessments');
         localStorage.removeItem('php_wf_audit_logs');
+        localStorage.setItem('php_wf_positions', JSON.stringify(WF_TEST_FIXTURES.positions));
+        localStorage.setItem('php_wf_applications', JSON.stringify(WF_TEST_FIXTURES.applications));
+        localStorage.setItem('php_wf_employees', JSON.stringify(WF_TEST_FIXTURES.employees));
       } catch (e) {}
 
       TestRunner.reset();
@@ -477,9 +487,12 @@
 
         it("GalleryManager remains functional and isolated from workforce storage", () => {
           expect(typeof GalleryManager.getItems).toBe('function');
+          // The public gallery ships with no placeholder photos, so add a test item.
+          const added = GalleryManager.addItem({ title: 'Test Party', category: 'kids', city: 'Irvine, CA', description: 'Test item', imageUrl: 'assets/images/logo.png' });
           const galleryItems = GalleryManager.getItems();
           expect(Array.isArray(galleryItems)).toBe(true);
           expect(galleryItems.length).toBeGreaterThan(0);
+          GalleryManager.deleteItem(added.id);
         });
 
         it("LocalStorage namespace isolation prevents key collisions", () => {

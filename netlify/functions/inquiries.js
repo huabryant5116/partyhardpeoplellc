@@ -84,7 +84,7 @@ exports.handler = async (event, context) => {
 
       // Email Notification Dispatch (Resend API if configured)
       const resendApiKey = process.env.RESEND_API_KEY;
-      const ownerEmail = process.env.OWNER_EMAIL || 'bookings@partypeoplellc.com';
+      const ownerEmail = process.env.OWNER_EMAIL || 'bookings@partyhardpeoplellc.com';
 
       if (resendApiKey) {
         try {
@@ -96,7 +96,7 @@ exports.handler = async (event, context) => {
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              from: 'Party Hard People Quotes <bookings@partypeoplellc.com>',
+              from: 'Party Hard People Quotes <bookings@partyhardpeoplellc.com>',
               to: [ownerEmail],
               subject: `🎉 New Quote Inquiry: ${refCode} — ${contactName} (${inquiryRecord.event.eventDate})`,
               html: `

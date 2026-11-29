@@ -4,9 +4,25 @@
  * and customer quote presentation.
  */
 
+const crypto = require('crypto');
+
+// Owner session check. Must match netlify/edge-functions/admin-gate.js.
+function isOwnerSession(cookieHeader) {
+  const raw = process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD;
+  if (!raw || !cookieHeader) return false;
+  const match = cookieHeader.split(';').map((c) => c.trim()).find((c) => c.startsWith('php_admin_session='));
+  if (!match) return false;
+  const [exp, sig] = match.slice('php_admin_session='.length).split('.');
+  if (!exp || !sig || !/^\d+$/.test(exp) || Number(exp) < Math.floor(Date.now() / 1000)) return false;
+  const expected = crypto.createHmac('sha256', `php-admin-v1:${raw}`).update(exp).digest('hex');
+  return sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
+}
+
+exports.isOwnerSession = isOwnerSession;
+
 exports.handler = async (event, context) => {
   const headers = {
-    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Origin': process.env.URL || 'https://partyhardpeoplellc.com',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Content-Type': 'application/json'
@@ -45,6 +61,10 @@ exports.handler = async (event, context) => {
 
   // POST: Create or Revise a Quote (Owner Action)
   if (event.httpMethod === 'POST') {
+    const cookie = (event.headers && (event.headers.cookie || event.headers.Cookie)) || '';
+    if (!isOwnerSession(cookie)) {
+      return { statusCode: 401, headers, body: JSON.stringify({ error: 'Owner login required.' }) };
+    }
     try {
       if (!event.body) {
         return { statusCode: 400, headers, body: JSON.stringify({ error: 'Missing quote body' }) };
