@@ -30,15 +30,16 @@
 - **Email (public):** bookings@partyhardpeoplellc.com (bookings) · hello@partyhardpeoplellc.com (general)
 - **Services:** singing & dancing entertainment, party hosting/MC, games, party planning,
   equipment rentals.
-- **Gear owned today:** tables, chairs, PA system. TODO: exact quantities
-  (e.g. # of tables, # of chairs, PA model, mics).
+- **Gear owned today:** 10 folding tables (6ft), 100 chairs, PA system with mic.
+  TODO: PA model. Note: a full set (10 tables + 100 chairs) won't fit in a car; large
+  rental orders need a van or truck rental until the cargo van is bought.
 - **Gear NOT owned yet:** cargo van, bounce houses, lighting, generators. The website only
   advertises tables, chairs, and the PA. Agents must not sell what isn't owned.
-- **Website estimate prices (TODO confirm):** host package from $400 (2 hrs, PA + mics
-  included); tables $12 each; chairs $3 each; PA-only rental $150. Set in `website/js/app.js`.
+- **Prices:** host package from $400 (2 hrs, PA + mics included); extra hour $150;
+  tables $12 each; chairs $3 each; PA-only rental $150. Set in `website/js/app.js`.
 - **Typical party price:** $400–$800. Deposit: 25% of accepted quote. Quotes valid 7 days.
 - **Service area:** Orange County home base; website also advertises Los Angeles and
-  San Diego. TODO: travel fee rule (e.g. free within X miles, then $Y/mile).
+  San Diego. Travel: free within 15 miles of the OC base, then $2/mile.
 - **Insurance:** TODO — not yet in place (2026 goal). Do not claim "insured" anywhere.
 - **Booking policies:** the 25% deposit is **non-refundable**; any refund, partial refund,
   or credit toward a future date is at Bryant's sole discretion, case by case. Weather-unsafe

@@ -21,6 +21,13 @@ const CATALOG = {
   }
 };
 
+// Quantities we actually own (the party builder can't request more than this).
+const RENTAL_MAX = { 'tables': 10, 'chairs': 100, 'sound-system': 1 };
+// Add-on pricing shown to customers (final amounts are confirmed in the custom quote).
+const EXTRA_HOUR_CENTS = 15000;     // $150 per extra hour
+const TRAVEL_FREE_MILES = 15;       // free within 15 miles
+const TRAVEL_PER_MILE_CENTS = 200;  // $2 per mile beyond that
+
 const DEFAULT_DEPOSIT_PCT = 25; // PRD specified 25% deposit
 
 // State container
@@ -422,6 +429,11 @@ function initPartyBuilder() {
 
     btnInc.addEventListener('click', () => {
       let cur = parseInt(valDisplay.textContent, 10) || 0;
+      const max = RENTAL_MAX[rentalKey];
+      if (max !== undefined && cur >= max) {
+        btnInc.setAttribute('title', 'That is all we have available (' + max + ')');
+        return;
+      }
       cur += 1;
       valDisplay.textContent = cur;
       partyState.rentals[rentalKey] = cur;
