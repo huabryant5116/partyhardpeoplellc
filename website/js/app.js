@@ -614,6 +614,58 @@ async function handleQuoteSubmission(e) {
     details: { ...partyState }
   };
 
+  // Send the inquiry to Netlify Forms (form "party-inquiry", defined in __forms.html).
+  // This is what stores the lead and emails it to the business inbox.
+  try {
+    const rentalsSummary = Object.entries(partyState.rentals || {})
+      .filter(([, qty]) => Number(qty) > 0)
+      .map(([item, qty]) => `${item} x${qty}`)
+      .join(', ');
+    const formFields = {
+      'form-name': 'party-inquiry',
+      'subject': `New party inquiry ${refCode}: ${name.value.trim()} (${partyState.eventDate || 'date TBD'})`,
+      'bot-field': '',
+      'name': name.value.trim(),
+      'email': email.value.trim(),
+      'phone': phone.value.trim(),
+      'preferred-contact': partyState.contactMethod || 'email',
+      'ref-code': refCode,
+      'event-type': partyState.eventType || '',
+      'vibe': partyState.eventVibe || '',
+      'event-date': partyState.eventDate || 'TBD',
+      'start-time': partyState.startTime || '',
+      'end-time': partyState.endTime || '',
+      'address': partyState.address || '',
+      'venue-type': partyState.venueType || '',
+      'children': String(partyState.childrenCount ?? ''),
+      'age-ranges': (partyState.ageRanges || []).join(', '),
+      'total-guests': String(partyState.estimatedGuests ?? ''),
+      'theme': partyState.theme || '',
+      'entertainment': (partyState.entertainment || []).join(', '),
+      'rentals': rentalsSummary || 'none',
+      'budget': partyState.budget || '',
+      'estimate-total': estimate.subtotalFormatted || '',
+      'deposit-25': estimate.depositFormatted || '',
+      'heard-about-us': partyState.referral || '',
+      'utm-source': attribution.source,
+      'notes': partyState.notes || ''
+    };
+    const formController = new AbortController();
+    const formTimeoutId = setTimeout(() => formController.abort(), 6000);
+    const formResponse = await fetch('/__forms.html', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(formFields).toString(),
+      signal: formController.signal
+    });
+    clearTimeout(formTimeoutId);
+    if (!formResponse.ok) {
+      console.warn('Netlify Forms submission returned status', formResponse.status);
+    }
+  } catch (err) {
+    console.warn('Netlify Forms submission failed:', err.message);
+  }
+
   // Attempt serverless API dispatch to Netlify Function if available
   try {
     const controller = new AbortController();
