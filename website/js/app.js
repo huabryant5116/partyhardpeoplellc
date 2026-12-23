@@ -15,9 +15,10 @@ const CATALOG = {
     'party-mc': { name: 'Party Planning Help (full planning priced in your custom quote)', basePriceCents: 0 }
   },
   rentals: {
-    'tables': { name: '6ft Folding Tables', unitPriceCents: 1200 },
-    'chairs': { name: 'Folding Chairs', unitPriceCents: 300 },
-    'sound-system': { name: 'PA Sound System & Mic (rental only, no host)', unitPriceCents: 15000 }
+    // maxQty = what Bryant actually owns (business/BUSINESS_PROFILE.md)
+    'tables': { name: '6ft Folding Tables', unitPriceCents: 1200, maxQty: 10 },
+    'chairs': { name: 'Folding Chairs', unitPriceCents: 300, maxQty: 100 },
+    'sound-system': { name: 'PA Sound System & Mic (rental only, no host)', unitPriceCents: 15000, maxQty: 1 }
   }
 };
 
@@ -422,6 +423,11 @@ function initPartyBuilder() {
 
     btnInc.addEventListener('click', () => {
       let cur = parseInt(valDisplay.textContent, 10) || 0;
+      const max = CATALOG.rentals[rentalKey] && CATALOG.rentals[rentalKey].maxQty;
+      if (max && cur >= max) {
+        btnInc.title = `We have ${max} available`;
+        return;
+      }
       cur += 1;
       valDisplay.textContent = cur;
       partyState.rentals[rentalKey] = cur;
@@ -616,6 +622,7 @@ async function handleQuoteSubmission(e) {
 
   // Send the inquiry to Netlify Forms (form "party-inquiry", defined in __forms.html).
   // This is what stores the lead and emails it to the business inbox.
+  let formDelivered = false;
   try {
     const rentalsSummary = Object.entries(partyState.rentals || {})
       .filter(([, qty]) => Number(qty) > 0)
@@ -659,11 +666,36 @@ async function handleQuoteSubmission(e) {
       signal: formController.signal
     });
     clearTimeout(formTimeoutId);
+    formDelivered = formResponse.ok;
     if (!formResponse.ok) {
       console.warn('Netlify Forms submission returned status', formResponse.status);
     }
   } catch (err) {
     console.warn('Netlify Forms submission failed:', err.message);
+  }
+
+  // Never show a "thank you" page for an inquiry that didn't reach us.
+  // (Local file/localhost previews have no Netlify Forms endpoint, so they skip this.)
+  const isLocalPreview = window.location.protocol === 'file:' ||
+    ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  if (!formDelivered && !isLocalPreview) {
+    const contactPanel = document.getElementById('step-content-5');
+    let errorBox = document.getElementById('pb-submit-error');
+    if (!errorBox && contactPanel) {
+      errorBox = document.createElement('div');
+      errorBox.id = 'pb-submit-error';
+      errorBox.setAttribute('role', 'alert');
+      errorBox.style.cssText = 'margin-top:16px;padding:14px 16px;border-radius:12px;background:#FEF2F2;color:#991B1B;font-weight:600;line-height:1.5;';
+      contactPanel.appendChild(errorBox);
+    }
+    if (errorBox) {
+      errorBox.innerHTML = 'Sorry, your request didn\'t go through. Please try again, or reach us directly: call or text <a href="tel:+17146095261">714-609-5261</a> or email <a href="mailto:bookings@partyhardpeoplellc.com">bookings@partyhardpeoplellc.com</a>.';
+    }
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Try Sending Again';
+    }
+    return;
   }
 
   // Attempt serverless API dispatch to Netlify Function if available
