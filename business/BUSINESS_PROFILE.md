@@ -58,8 +58,14 @@
   the Netlify dashboard and emailed to Bryant once a form notification is set up. Also by
   phone/text, IG DMs, Partiful and word of mouth. Before Dec 2026, website inquiries were
   silently lost (no email key was set), so there's no web lead history before then.
-- **Gear owned today:** tables, chairs, PA system. TODO: exact quantities
-  (e.g. # of tables, # of chairs, PA model, mics).
+- **Gear owned today:**
+  - **10 tables** (6 ft folding)
+  - **100 chairs** (folding)
+  - **PA:** one battery-powered Mackie Thump speaker on a speaker stand. Needs no outlet,
+    so it works at parks, beaches and backyards without power. (TODO: exact model and
+    battery runtime, so agents know how long it lasts at a long event.)
+  - **Mics:** one wired mic, plus a wireless mic when needed.
+  - Website quote form caps rentals at these counts (10 tables, 100 chairs, 1 PA).
 - **Gear NOT owned yet:** cargo van, bounce houses, lighting, generators. The website only
   advertises tables, chairs, and the PA. Agents must not sell what isn't owned.
 - **Website estimate prices (TODO confirm):** host package from $400 (2 hrs, PA + mics

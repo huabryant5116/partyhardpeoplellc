@@ -15,9 +15,10 @@ const CATALOG = {
     'party-mc': { name: 'Party Planning Help (full planning priced in your custom quote)', basePriceCents: 0 }
   },
   rentals: {
-    'tables': { name: '6ft Folding Tables', unitPriceCents: 1200 },
-    'chairs': { name: 'Folding Chairs', unitPriceCents: 300 },
-    'sound-system': { name: 'PA Sound System & Mic (rental only, no host)', unitPriceCents: 15000 }
+    // maxQty = what Bryant actually owns (business/BUSINESS_PROFILE.md)
+    'tables': { name: '6ft Folding Tables', unitPriceCents: 1200, maxQty: 10 },
+    'chairs': { name: 'Folding Chairs', unitPriceCents: 300, maxQty: 100 },
+    'sound-system': { name: 'PA Sound System & Mic (rental only, no host)', unitPriceCents: 15000, maxQty: 1 }
   }
 };
 
@@ -422,6 +423,11 @@ function initPartyBuilder() {
 
     btnInc.addEventListener('click', () => {
       let cur = parseInt(valDisplay.textContent, 10) || 0;
+      const max = CATALOG.rentals[rentalKey] && CATALOG.rentals[rentalKey].maxQty;
+      if (max && cur >= max) {
+        btnInc.title = `We have ${max} available`;
+        return;
+      }
       cur += 1;
       valDisplay.textContent = cur;
       partyState.rentals[rentalKey] = cur;
