@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Forms</title>
+</head>
+<body>
+  <!--
+    Hidden copy of the Party Builder inquiry so Netlify Forms detects it at deploy.
+    js/app.js posts every inquiry here. Field names must match what app.js sends.
+    Submissions show up in Netlify > Forms > party-inquiry, and Netlify emails them
+    to whoever is set under Forms > Form notifications.
+  -->
+  <form name="party-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="party-inquiry">
+    <input type="hidden" name="subject">
+    <input name="bot-field">
+    <input name="name" type="text">
+    <input name="email" type="email">
+    <input name="phone" type="tel">
+    <input name="preferred-contact">
+    <input name="ref-code">
+    <input name="event-type">
+    <input name="vibe">
+    <input name="event-date">
+    <input name="start-time">
+    <input name="end-time">
+    <input name="address">
+    <input name="venue-type">
+    <input name="children">
+    <input name="age-ranges">
+    <input name="total-guests">
+    <input name="theme">
+    <input name="entertainment">
+    <input name="rentals">
+    <input name="budget">
+    <input name="estimate-total">
+    <input name="deposit-25">
+    <input name="heard-about-us">
+    <input name="utm-source">
+    <textarea name="notes"></textarea>
+  </form>
+</body>
+</html>

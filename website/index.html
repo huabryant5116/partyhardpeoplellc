@@ -1224,38 +1224,6 @@
                 </div>
               </div>
             </form>
-
-            <!-- Hidden form so Netlify Forms detects "party-inquiry" at deploy time.
-                 js/app.js submits the Party Builder's data to it; every inquiry is
-                 stored in the Netlify dashboard and emailed to the owner. Field names
-                 must match buildNetlifyInquiryFields() in js/app.js. -->
-            <form name="party-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
-              <input type="hidden" name="form-name" value="party-inquiry">
-              <input type="text" name="bot-field" tabindex="-1" autocomplete="off">
-              <input type="text" name="refCode">
-              <input type="text" name="contactName">
-              <input type="email" name="contactEmail">
-              <input type="tel" name="contactPhone">
-              <input type="text" name="contactMethod">
-              <input type="text" name="eventType">
-              <input type="text" name="eventDate">
-              <input type="text" name="startTime">
-              <input type="text" name="endTime">
-              <input type="text" name="address">
-              <input type="text" name="venueType">
-              <input type="text" name="childrenCount">
-              <input type="text" name="ageRanges">
-              <input type="text" name="estimatedGuests">
-              <input type="text" name="entertainment">
-              <input type="text" name="rentals">
-              <input type="text" name="theme">
-              <input type="text" name="budget">
-              <textarea name="notes"></textarea>
-              <input type="text" name="referral">
-              <input type="text" name="estimateTotal">
-              <input type="text" name="estimateDeposit">
-              <input type="text" name="attribution">
-            </form>
           </div>
 
           <!-- Sticky Estimation Sidebar -->

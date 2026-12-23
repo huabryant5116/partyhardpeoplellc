@@ -561,70 +561,6 @@ function updateSummarySidebar() {
   if (guestsEl) guestsEl.textContent = `${partyState.childrenCount} kids / ${partyState.estimatedGuests} guests`;
 }
 
-// Local file / localhost previews have no Netlify Forms endpoint.
-function isLocalPreview() {
-  const host = window.location.hostname;
-  return window.location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1';
-}
-
-// Flattens the Party Builder state into the fields of the hidden
-// "party-inquiry" form in index.html (names must match).
-function buildNetlifyInquiryFields(refCode, estimate, attribution) {
-  const s = partyState;
-  const rentals = Object.entries(s.rentals || {})
-    .filter(([, qty]) => Number(qty) > 0)
-    .map(([key, qty]) => `${key}: ${qty}`)
-    .join(', ');
-  return {
-    'form-name': 'party-inquiry',
-    'bot-field': '',
-    refCode,
-    contactName: s.contactName || '',
-    contactEmail: s.contactEmail || '',
-    contactPhone: s.contactPhone || '',
-    contactMethod: s.contactMethod || '',
-    eventType: s.eventType || '',
-    eventDate: s.eventDate || '',
-    startTime: s.startTime || '',
-    endTime: s.endTime || '',
-    address: s.address || '',
-    venueType: s.venueType || '',
-    childrenCount: String(s.childrenCount ?? ''),
-    ageRanges: (s.ageRanges || []).join(', '),
-    estimatedGuests: String(s.estimatedGuests ?? ''),
-    entertainment: (s.entertainment || []).join(', '),
-    rentals: rentals || 'none',
-    theme: s.theme || '',
-    budget: s.budget || '',
-    notes: s.notes || '',
-    referral: s.referral || '',
-    estimateTotal: (estimate && estimate.subtotalFormatted) || '',
-    estimateDeposit: (estimate && estimate.depositFormatted) || '',
-    attribution: [attribution.source, attribution.medium, attribution.campaign, attribution.referrer]
-      .filter(Boolean).join(' | ')
-  };
-}
-
-// Returns true only when Netlify accepted the submission.
-async function submitInquiryToNetlifyForms(refCode, estimate, attribution) {
-  if (isLocalPreview()) return false;
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
-    const response = await fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(buildNetlifyInquiryFields(refCode, estimate, attribution)).toString(),
-      signal: controller.signal
-    });
-    clearTimeout(timeoutId);
-    return response.ok;
-  } catch (err) {
-    console.warn('Netlify Forms submission failed.', err.message);
-    return false;
-  }
-}
-
 // Submission handler with Serverless API dispatch & local recovery
 async function handleQuoteSubmission(e) {
   if (e) e.preventDefault();
@@ -684,11 +620,65 @@ async function handleQuoteSubmission(e) {
     details: { ...partyState }
   };
 
-  // Primary delivery: Netlify Forms. Stores the inquiry in the Netlify dashboard
-  // and emails the owner (notification set in Netlify > Forms > party-inquiry).
-  const delivered = await submitInquiryToNetlifyForms(refCode, estimate, attribution);
-  if (!delivered && !isLocalPreview()) {
-    // Never show a "thank you" page for an inquiry that didn't reach us.
+  // Send the inquiry to Netlify Forms (form "party-inquiry", defined in __forms.html).
+  // This is what stores the lead and emails it to the business inbox.
+  let formDelivered = false;
+  try {
+    const rentalsSummary = Object.entries(partyState.rentals || {})
+      .filter(([, qty]) => Number(qty) > 0)
+      .map(([item, qty]) => `${item} x${qty}`)
+      .join(', ');
+    const formFields = {
+      'form-name': 'party-inquiry',
+      'subject': `New party inquiry ${refCode}: ${name.value.trim()} (${partyState.eventDate || 'date TBD'})`,
+      'bot-field': '',
+      'name': name.value.trim(),
+      'email': email.value.trim(),
+      'phone': phone.value.trim(),
+      'preferred-contact': partyState.contactMethod || 'email',
+      'ref-code': refCode,
+      'event-type': partyState.eventType || '',
+      'vibe': partyState.eventVibe || '',
+      'event-date': partyState.eventDate || 'TBD',
+      'start-time': partyState.startTime || '',
+      'end-time': partyState.endTime || '',
+      'address': partyState.address || '',
+      'venue-type': partyState.venueType || '',
+      'children': String(partyState.childrenCount ?? ''),
+      'age-ranges': (partyState.ageRanges || []).join(', '),
+      'total-guests': String(partyState.estimatedGuests ?? ''),
+      'theme': partyState.theme || '',
+      'entertainment': (partyState.entertainment || []).join(', '),
+      'rentals': rentalsSummary || 'none',
+      'budget': partyState.budget || '',
+      'estimate-total': estimate.subtotalFormatted || '',
+      'deposit-25': estimate.depositFormatted || '',
+      'heard-about-us': partyState.referral || '',
+      'utm-source': attribution.source,
+      'notes': partyState.notes || ''
+    };
+    const formController = new AbortController();
+    const formTimeoutId = setTimeout(() => formController.abort(), 6000);
+    const formResponse = await fetch('/__forms.html', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(formFields).toString(),
+      signal: formController.signal
+    });
+    clearTimeout(formTimeoutId);
+    formDelivered = formResponse.ok;
+    if (!formResponse.ok) {
+      console.warn('Netlify Forms submission returned status', formResponse.status);
+    }
+  } catch (err) {
+    console.warn('Netlify Forms submission failed:', err.message);
+  }
+
+  // Never show a "thank you" page for an inquiry that didn't reach us.
+  // (Local file/localhost previews have no Netlify Forms endpoint, so they skip this.)
+  const isLocalPreview = window.location.protocol === 'file:' ||
+    ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  if (!formDelivered && !isLocalPreview) {
     const contactPanel = document.getElementById('step-content-5');
     let errorBox = document.getElementById('pb-submit-error');
     if (!errorBox && contactPanel) {
@@ -708,7 +698,7 @@ async function handleQuoteSubmission(e) {
     return;
   }
 
-  // Secondary: serverless function (sends Resend emails once RESEND_API_KEY is set)
+  // Attempt serverless API dispatch to Netlify Function if available
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 4000);
