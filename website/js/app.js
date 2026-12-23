@@ -555,6 +555,70 @@ function updateSummarySidebar() {
   if (guestsEl) guestsEl.textContent = `${partyState.childrenCount} kids / ${partyState.estimatedGuests} guests`;
 }
 
+// Local file / localhost previews have no Netlify Forms endpoint.
+function isLocalPreview() {
+  const host = window.location.hostname;
+  return window.location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1';
+}
+
+// Flattens the Party Builder state into the fields of the hidden
+// "party-inquiry" form in index.html (names must match).
+function buildNetlifyInquiryFields(refCode, estimate, attribution) {
+  const s = partyState;
+  const rentals = Object.entries(s.rentals || {})
+    .filter(([, qty]) => Number(qty) > 0)
+    .map(([key, qty]) => `${key}: ${qty}`)
+    .join(', ');
+  return {
+    'form-name': 'party-inquiry',
+    'bot-field': '',
+    refCode,
+    contactName: s.contactName || '',
+    contactEmail: s.contactEmail || '',
+    contactPhone: s.contactPhone || '',
+    contactMethod: s.contactMethod || '',
+    eventType: s.eventType || '',
+    eventDate: s.eventDate || '',
+    startTime: s.startTime || '',
+    endTime: s.endTime || '',
+    address: s.address || '',
+    venueType: s.venueType || '',
+    childrenCount: String(s.childrenCount ?? ''),
+    ageRanges: (s.ageRanges || []).join(', '),
+    estimatedGuests: String(s.estimatedGuests ?? ''),
+    entertainment: (s.entertainment || []).join(', '),
+    rentals: rentals || 'none',
+    theme: s.theme || '',
+    budget: s.budget || '',
+    notes: s.notes || '',
+    referral: s.referral || '',
+    estimateTotal: (estimate && estimate.subtotalFormatted) || '',
+    estimateDeposit: (estimate && estimate.depositFormatted) || '',
+    attribution: [attribution.source, attribution.medium, attribution.campaign, attribution.referrer]
+      .filter(Boolean).join(' | ')
+  };
+}
+
+// Returns true only when Netlify accepted the submission.
+async function submitInquiryToNetlifyForms(refCode, estimate, attribution) {
+  if (isLocalPreview()) return false;
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    const response = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(buildNetlifyInquiryFields(refCode, estimate, attribution)).toString(),
+      signal: controller.signal
+    });
+    clearTimeout(timeoutId);
+    return response.ok;
+  } catch (err) {
+    console.warn('Netlify Forms submission failed.', err.message);
+    return false;
+  }
+}
+
 // Submission handler with Serverless API dispatch & local recovery
 async function handleQuoteSubmission(e) {
   if (e) e.preventDefault();
@@ -614,7 +678,31 @@ async function handleQuoteSubmission(e) {
     details: { ...partyState }
   };
 
-  // Attempt serverless API dispatch to Netlify Function if available
+  // Primary delivery: Netlify Forms. Stores the inquiry in the Netlify dashboard
+  // and emails the owner (notification set in Netlify > Forms > party-inquiry).
+  const delivered = await submitInquiryToNetlifyForms(refCode, estimate, attribution);
+  if (!delivered && !isLocalPreview()) {
+    // Never show a "thank you" page for an inquiry that didn't reach us.
+    const contactPanel = document.getElementById('step-content-5');
+    let errorBox = document.getElementById('pb-submit-error');
+    if (!errorBox && contactPanel) {
+      errorBox = document.createElement('div');
+      errorBox.id = 'pb-submit-error';
+      errorBox.setAttribute('role', 'alert');
+      errorBox.style.cssText = 'margin-top:16px;padding:14px 16px;border-radius:12px;background:#FEF2F2;color:#991B1B;font-weight:600;line-height:1.5;';
+      contactPanel.appendChild(errorBox);
+    }
+    if (errorBox) {
+      errorBox.innerHTML = 'Sorry, your request didn\'t go through. Please try again, or reach us directly: call or text <a href="tel:+17146095261">714-609-5261</a> or email <a href="mailto:bookings@partyhardpeoplellc.com">bookings@partyhardpeoplellc.com</a>.';
+    }
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Try Sending Again';
+    }
+    return;
+  }
+
+  // Secondary: serverless function (sends Resend emails once RESEND_API_KEY is set)
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 4000);
